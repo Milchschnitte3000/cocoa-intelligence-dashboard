@@ -12,3 +12,32 @@ nav,.downloads{display:flex;flex-wrap:wrap;gap:16px}nav a{text-decoration:none;c
 canvas{width:100%;height:220px;display:block;background:var(--bg);border-radius:7px}.chart-caption{font-variant-numeric:tabular-nums;margin:4px 0 12px;min-height:1.5em}
 ul{padding-left:20px}li{margin:4px 0;overflow-wrap:anywhere}
 @media(max-width:750px){.cards,.columns{grid-template-columns:1fr}.mast{align-items:flex-start;flex-wrap:wrap}.heading{display:block}main{padding-top:23px}}
+:root{--bg:#101917;--panel:#192623;--line:#344741;--mint:#a0e9c2;--yellow:#ffcc91}
+body{background:radial-gradient(ellipse at 12% 0,#223d32,transparent 42rem),var(--bg);font-family:"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1340px;padding-top:26px}
+.heading p{margin:4px 0 16px}
+.heading h1{margin:0;font-weight:600;letter-spacing:-.05em}
+.heading em{font:italic 1em Georgia,serif;color:var(--yellow)}
+.cards section,.panel{border-radius:18px;background:linear-gradient(120deg,#1d2e29,#17231f)}
+.cards section:nth-child(2){order:-1}
+.volumes section:nth-child(2){order:0}
+.cards h2,.cards small,#freshness,#market-status,#world a{font-size:.85rem;color:var(--mid);font-weight:400;margin:0}
+.cards section{padding:16px 21px}
+.columns>div,.score-grid>div{min-width:0}
+#bands{display:grid;gap:7px}
+.band>div:first-child{display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center;font-size:.92rem}
+.band strong,.band b{text-align:right}
+.track{height:5px;background:#30423c;position:relative;margin:6px 4px 1px;border-radius:4px}
+.track i,.track b{position:absolute;background:var(--mint);height:100%;border-radius:4px}
+.track b{width:11px;height:11px;top:-3px;transform:translateX(-50%);background:var(--yellow);border:2px solid #15211d;border-radius:50%}
+.band small{font-size:.76rem}
+.loss{color:#ffa996}.gain{color:var(--mint)}
+.volumes{margin-bottom:6px}.volumes strong{font-size:1.6rem;color:var(--yellow)}
+.volumes span{font-size:.85rem}
+details{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+summary{cursor:pointer;color:var(--mint);font-weight:600}
+.score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.score-grid>div{padding:14px;background:var(--bg);border-radius:12px}
+.score-grid p{margin:5px 0;color:var(--text)}
+#market-status{margin-top:16px}
+@media(max-width:750px){.score-grid{grid-template-columns:1fr 1fr}.cards{gap:7px}.cards section{padding:11px 14px}.band>div:first-child{font-size:.8rem}nav{gap:9px}.columns{gap:4px}}

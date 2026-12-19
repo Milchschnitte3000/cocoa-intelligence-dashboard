@@ -1,3 +1,57 @@
+function insights(row) {
+  const values = Object.entries(row.horizons).filter(([, h]) => h.median != null);
+  const max = Math.max(...values.map(([, h]) => h.high80));
+  const min = Math.min(...values.map(([, h]) => h.low80));
+  const position = v => (v - min) / (max - min || 1) * 100 + "%";
+  for (const [label, h] of values) {
+    const card = element("div");
+    card.className = "band";
+    const top = element("div");
+    const pct = 100 * (h.median / row.last_settlement - 1);
+    const change = element("b", (pct > 0 ? "+" : "") + number(+pct.toFixed(1)) + " %");
+    change.className = pct < 0 ? "loss" : "gain";
+    top.append(element("span", label), element("strong", number(h.median) + " €"), change);
+    const track = element("div");
+    track.className = "track";
+    const line = element("i"), dot = element("b");
+    line.style.left = position(h.low80);
+    line.style.right = "calc(100% - " + position(h.high80) + ")";
+    dot.style.left = position(h.median);
+    track.append(line, dot);
+    card.append(top, track, element("small", number(h.low80) + " – " + number(h.high80) + " €"));
+    $("bands").append(card);
+  }
+  if (!values.length) $("bands").textContent = row.status;
+  const w = row.balance;
+  if (w) {
+    const group = element("div");
+    group.className = "cards volumes";
+    ["Welternte", "Verarbeitung · Nachfrage", "Endbestände"].forEach((label, i) => {
+      const tile = element("section");
+      const delta = w.changes[i];
+      tile.append(element("small", label), element("strong", number(w.volumes[i]/1000) + " Mio. t"),
+        element("span", (delta > 0 ? "+" : "") + number(delta) + " % zum Vorjahr"));
+      group.append(tile);
+    });
+    $("world").append(element("h3", "ICCO · Weltbilanz " + w.season), group,
+      sourceLink(w.source, "Schätzung vom " + w.published + " ↗"));
+  }
+  const scores = Object.entries(row.backtest || {}).filter(([, r]) => r["Mit Weltbilanz"]);
+  if (scores.length) {
+    const group = element("div");
+    group.className = "score-grid";
+    for (const [label, r] of scores) {
+      const now = r["Mit Weltbilanz"]["MAE EUR"], old = r["Wetter + FX"]["MAE EUR"];
+      const tile = element("div");
+      const delta = element("b", (now > old ? "+" : "") + number(now-old) + " €");
+      delta.className = now > old ? "loss" : "gain";
+      tile.append(element("small", label + " · n = " + r.n), element("p", number(old) + " → " + number(now)), delta);
+      group.append(tile);
+    }
+    $("comparison").append(element("p", "Wetter und Wechselkurs → zusätzlich Weltbilanz. Ein kleinerer Fehler ist besser."), group);
+  }
+}
+
 "use strict";
 
 const $ = id => document.getElementById(id);
@@ -143,6 +197,7 @@ function dashboard(report, history) {
     (row ? " · " + (row.historical_closes || 0) + " historische Schlusskurse, übrige Tage letzter Handel" : " · Kurse und Prognosen sind nur privat verfügbar.");
   if (row) {
     $("internal").hidden = false;
+    insights(row);
     $("direction").textContent = row.direction ?? row.status;
     for (const url of row.direction_sources ?? []) {
       $("direction").append(" · ", sourceLink(url, new URL(url).hostname));
@@ -155,10 +210,10 @@ function dashboard(report, history) {
       forecasts(row?.horizons), "Für diese Auswahl liegen keine Prognosen vor.");
     const results = Object.entries(row?.backtest ?? {}).flatMap(([label, result]) => {
       return result.n ? Object.keys(result).filter(k => k !== "n").map(model => [label, model, result.n,
-        result[model]["MAE EUR"], result[model].Trefferquote == null ? "—" : number(result[model].Trefferquote * 100) + " %", result[model].Intervallscore ?? "—"]) :
+        result[model]["MAE EUR"], result[model].Trefferquote == null ? "—" : number(result[model].Trefferquote * 100) + " %", result[model].direction == null ? "—" : number(100*result[model].direction)+" %"]) :
         [[label, "—", 0, "—", "—", "—"]];
     });
-    table("backtest", ["Horizont", "Modell", "N", "MAE EUR", "Abdeckung", "Intervallscore"], results);
+    table("backtest", ["Horizont", "Modell", "N", "MAE EUR", "Intervallabdeckung", "Richtung richtig"], results);
     table("seasonality", ["Kalendermonat", "N", "Mittlere Log-Rendite %", "Volatilität %"],
       (row?.seasonality ?? []).map(item => [item.month, item.n, item.mean_pct, item.vol_pct]));
   }

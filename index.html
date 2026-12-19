@@ -14,24 +14,24 @@
   </header>
   <main>
     <div class="heading"><div><p class="eyebrow">XETRA · 4RUP · EUR</p>
-      <h1>WisdomTree Cocoa 2x Daily Leveraged</h1></div><p id="freshness" role="status">Dashboard lädt …</p></div>
+      <h1>Kakao <em>4RUP</em></h1><p>WisdomTree Cocoa 2× Daily Leveraged</p></div><p id="freshness" role="status">Dashboard lädt …</p></div>
     <div class="cards">
       <section><h2>Versorgungsrisiko</h2><strong id="risk">—</strong><small>Index 0–100 · <span id="coverage">Datenabdeckung —</span></small></section>
       <section><h2>Tageskurs · EUR</h2><strong id="price">—</strong><small id="nearest">Xetra</small></section>
-      <section><h2>Handelstage</h2><strong id="count">—</strong><small>61 für die erste Prognose</small></section>
+      <section><h2>Handelstage</h2><strong id="count">—</strong><small>Historie · Xetra</small></section>
     </div>
     <section class="panel" id="markt">
-      <h2>4RUP · JE00B2NFV803</h2>
-      <p id="market-status"></p>
-      <p><a href="https://live.deutsche-boerse.com/en/etf/wisdomtree-cocoa-2x-daily-leveraged-etc">Kurs bei der Deutschen Börse ansehen</a></p>
+      <div class="section-head"><h2>Marktüberblick</h2><a href="https://live.deutsche-boerse.com/en/etf/wisdomtree-cocoa-2x-daily-leveraged-etc">JE00B2NFV803 ↗</a></div>
       <div id="internal" hidden>
-        <h3>Tageskurse · EUR</h3><div id="prices"></div>
-        <h3>Prognose · 80-%-Modellintervall</h3><div id="forecasts"></div>
-        <p id="direction"></p>
-        <p id="model-note"></p>
-        <h3>Walk-forward-Backtest</h3><div id="backtest"></div>
-        <h3>Saisonalität</h3><div id="seasonality"></div>
+        <div class="columns"><div><h3>Kursverlauf · EUR</h3><div id="prices"></div></div>
+        <div><h3>Median und 80-%-Intervall · EUR</h3><div id="bands"></div></div></div>
+        <div id="world"></div>
+        <details><summary>Prognosetermine und Modellannahmen</summary><div id="forecasts"></div><p id="direction"></p><p id="model-note"></p></details>
+        <h3>Rücktest · mittlerer absoluter Fehler in Euro</h3><div id="comparison"></div>
+        <details><summary>Alle Modelle und Richtungstreffer</summary><div id="backtest"></div></details>
+        <details><summary>Saisonalität</summary><div id="seasonality"></div></details>
       </div>
+      <p id="market-status"></p>
     </section>
     <div class="columns">
       <section class="panel"><h2>Cocoa Supply Risk Index</h2><div id="risk-chart"></div><div id="factors"></div><div id="changes"></div></section>
