@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-19T19:48:29.029824+00:00",
+  "timestamp": "2026-12-19T19:59:04.801056+00:00",
   "date": "2026-12-19",
   "risk": null,
   "coverage": 0.3,
@@ -26,7 +26,15 @@
         "Wasserstress": 0,
         "Hitze": 35.5
       },
-      "score": 10.4
+      "score": 10.4,
+      "chirps": {
+        "as_of": "2025-02-01",
+        "value": 53.3,
+        "normal": 53.2,
+        "anomaly_pct": 0.1,
+        "stale": true,
+        "source": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/chirps20GlobalMonthlyP05.html"
+      }
     },
     "Ghana": {
       "source": "https://power.larc.nasa.gov/api/temporal/daily/point",
@@ -42,7 +50,15 @@
         "Wasserstress": 0,
         "Hitze": 0
       },
-      "score": 0.0
+      "score": 0.0,
+      "chirps": {
+        "as_of": "2025-02-01",
+        "value": 52.6,
+        "normal": 55.4,
+        "anomaly_pct": -5.1,
+        "stale": true,
+        "source": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/chirps20GlobalMonthlyP05.html"
+      }
     },
     "Nigeria": {
       "source": "https://power.larc.nasa.gov/api/temporal/daily/point",
@@ -279,7 +295,7 @@
   },
   "contracts": {},
   "instrument": {
-    "count": 254,
+    "count": 1276,
     "as_of": "2026-12-18"
   },
   "curve": [],
@@ -365,9 +381,9 @@
     "CFTC": "OK",
     "Crossref": "OK",
     "Normalisierter Feed": "Nicht konfiguriert",
-    "CHIRPS · Côte d’Ivoire": "Abruf fehlgeschlagen (HTTPError)",
-    "CHIRPS · Ghana": "Abruf fehlgeschlagen (HTTPError)",
-    "4RUP · Xetra · EUR": "Fundamentales Szenario · 80-%-Intervall, empirisch unkalibriert",
+    "CHIRPS · Côte d’Ivoire": "Veraltet (Stand 2025-02-01)",
+    "CHIRPS · Ghana": "Veraltet (Stand 2025-02-01)",
+    "4RUP · Xetra · EUR": "Empirische Gewichte · 80-%-Intervall ohne nachträgliche Anpassung",
     "Validierung": "0 Eingaben verworfen"
   },
   "scenarios": {
@@ -381,6 +397,7 @@
     ]
   },
   "sources": [
+    "https://coastwatch.pfeg.noaa.gov/erddap/griddap/chirps20GlobalMonthlyP05.html",
     "https://doi.org/10.12692/ijb/29.4.102-111",
     "https://doi.org/10.15446/acag.v74n3.125069",
     "https://doi.org/10.32854/x9y0q298",

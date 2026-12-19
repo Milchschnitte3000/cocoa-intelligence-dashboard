@@ -36,19 +36,26 @@ function insights(row) {
     $("world").append(element("h3", "ICCO · Weltbilanz " + w.season), group,
       sourceLink(w.source, "Schätzung vom " + w.published + " ↗"));
   }
-  const scores = Object.entries(row.backtest || {}).filter(([, r]) => r["Mit Weltbilanz"]);
+  const scores = Object.entries(row.backtest || {}).filter(([, r]) => r.Kalibriert);
   if (scores.length) {
     const group = element("div");
     group.className = "score-grid";
     for (const [label, r] of scores) {
-      const now = r["Mit Weltbilanz"]["MAE EUR"], old = r["Wetter + FX"]["MAE EUR"];
+      const now = r.Kalibriert["MAE EUR"], old = r["Weltbilanz v3"]["MAE EUR"];
       const tile = element("div");
       const delta = element("b", (now > old ? "+" : "") + number(now-old) + " €");
       delta.className = now > old ? "loss" : "gain";
       tile.append(element("small", label + " · n = " + r.n), element("p", number(old) + " → " + number(now)), delta);
+      tile.append(element("p", "95 % · " + r.Kalibriert.delta95.map(number).join(" bis ") + " €"));
       group.append(tile);
     }
-    $("comparison").append(element("p", "Wetter und Wechselkurs → zusätzlich Weltbilanz. Ein kleinerer Fehler ist besser."), group);
+    $("comparison").append(element("p", "Feste Gewichte → empirische Gewichte. Ein kleinerer Fehler ist besser. Enthält das 95-%-Intervall der Differenz die Null, ist der Vorteil unsicher."), group);
+  }
+  if (row.calibration) {
+    const c = row.calibration;
+    $("model-note").append(element("p", "Ridge-Regression · " + c.n + " Trainingsfenster bis " + c.through +
+      ". Tagesimpuls in Basispunkten je Standardabweichung vor Hebel, EUR/USD separat. " +
+      c.labels.map((v,i) => v + " " + number(c.weights[i]*10000)).join(" · ")));
   }
 }
 
@@ -197,15 +204,19 @@ function dashboard(report, history) {
     (row ? " · " + (row.historical_closes || 0) + " historische Schlusskurse, übrige Tage letzter Handel" : " · Kurse und Prognosen sind nur privat verfügbar.");
   if (row) {
     $("internal").hidden = false;
-    insights(row);
+
     $("direction").textContent = row.direction ?? row.status;
     for (const url of row.direction_sources ?? []) {
       $("direction").append(" · ", sourceLink(url, new URL(url).hostname));
     }
     $("model-note").textContent = row.direction ?
-      "Median aus 5.000 Pfaden mit 60 Tagesrenditen. Die Impulse sind Annahmen und klingen ab. Hohe Schwankungen können den Median trotz positivem Wetterimpuls senken. Der Rücktest nutzt heutige Datenstände mit zeitlichem Abstand. Revisionen und überlappende Zeiträume begrenzen die Aussagekraft." :
+      "Median aus 5.000 Pfaden mit 60 Tagesrenditen. Die Impulse klingen im Zeitverlauf ab. Hohe Schwankungen können den Median trotz positivem Wetterimpuls senken. Der Rücktest nutzt heutige Datenstände mit zeitlichem Abstand. Revisionen und überlappende Zeiträume begrenzen die Aussagekraft." :
       "Bei ausreichender Kurshistorie verwendet das Referenzmodell den letzten Kurs als Median.";
-    chart("prices", row?.settlements.slice(-252) ?? [], "EUR");
+    insights(row);
+    const view = $("period");
+    const redraw = () => chart("prices", row.settlements.slice(-Number(view.value)), "EUR");
+    view.onchange = redraw;
+    redraw();
     table("forecasts", ["Horizont", "Zieltermin", "Median EUR", "80-%-Modellintervall EUR"],
       forecasts(row?.horizons), "Für diese Auswahl liegen keine Prognosen vor.");
     const results = Object.entries(row?.backtest ?? {}).flatMap(([label, result]) => {
