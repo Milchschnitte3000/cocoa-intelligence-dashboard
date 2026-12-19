@@ -143,12 +143,19 @@ function dashboard(report, history) {
     (row ? " · " + (row.historical_closes || 0) + " historische Schlusskurse, übrige Tage letzter Handel" : " · Kurse und Prognosen sind nur privat verfügbar.");
   if (row) {
     $("internal").hidden = false;
+    $("direction").textContent = row.direction ?? row.status;
+    for (const url of row.direction_sources ?? []) {
+      $("direction").append(" · ", sourceLink(url, new URL(url).hostname));
+    }
+    $("model-note").textContent = row.direction ?
+      "Median aus 5.000 Pfaden mit 60 Tagesrenditen. Die Impulse sind Annahmen und klingen ab. Hohe Schwankungen können den Median trotz positivem Wetterimpuls senken. Der Rücktest nutzt heutige Datenstände mit zeitlichem Abstand. Revisionen und überlappende Zeiträume begrenzen die Aussagekraft." :
+      "Bei ausreichender Kurshistorie verwendet das Referenzmodell den letzten Kurs als Median.";
     chart("prices", row?.settlements.slice(-252) ?? [], "EUR");
     table("forecasts", ["Horizont", "Zieltermin", "Median EUR", "80-%-Modellintervall EUR"],
       forecasts(row?.horizons), "Für diese Auswahl liegen keine Prognosen vor.");
     const results = Object.entries(row?.backtest ?? {}).flatMap(([label, result]) => {
-      return result.n ? ["Modell 60", "Referenz 252"].map(model => [label, model, result.n,
-        result[model]["MAE EUR"], number(result[model].Trefferquote * 100) + " %", result[model].Intervallscore]) :
+      return result.n ? Object.keys(result).filter(k => k !== "n").map(model => [label, model, result.n,
+        result[model]["MAE EUR"], result[model].Trefferquote == null ? "—" : number(result[model].Trefferquote * 100) + " %", result[model].Intervallscore ?? "—"]) :
         [[label, "—", 0, "—", "—", "—"]];
     });
     table("backtest", ["Horizont", "Modell", "N", "MAE EUR", "Abdeckung", "Intervallscore"], results);
