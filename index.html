@@ -13,24 +13,24 @@
     <nav aria-label="Dashboard"><a href="#markt">Markt</a><a href="#klima">Klima</a><a href="#daten">Datenquellen</a></nav>
   </header>
   <main>
-    <div class="heading"><div><p class="eyebrow">ICE FUTURES EUROPE · LONDON</p>
-      <h1>Kakaomarkt</h1></div><p id="freshness" role="status">Dashboard lädt …</p></div>
+    <div class="heading"><div><p class="eyebrow">XETRA · 4RUP · EUR</p>
+      <h1>WisdomTree Cocoa 2x Daily Leveraged</h1></div><p id="freshness" role="status">Dashboard lädt …</p></div>
     <div class="cards">
       <section><h2>Versorgungsrisiko</h2><strong id="risk">—</strong><small>Index 0–100 · <span id="coverage">Datenabdeckung —</span></small></section>
-      <section><h2>Nächster verfügbarer Kontrakt</h2><strong id="price">—</strong><small id="nearest">Settlement · GBP/t</small></section>
-      <section><h2>Aktive Kontrakte</h2><strong id="count">—</strong><small>London · bis Dezember 2028</small></section>
+      <section><h2>Letzter Handel · EUR</h2><strong id="price">—</strong><small id="nearest">Xetra</small></section>
+      <section><h2>Handelstage</h2><strong id="count">—</strong><small>61 für die erste Prognose</small></section>
     </div>
     <section class="panel" id="markt">
-      <div class="section-head"><h2>London Cocoa Futures</h2><label>Kontrakt <select id="contract" disabled><option>Keine Daten</option></select></label></div>
-      <div id="market-table"></div>
-      <div class="columns">
-        <div><h3>Settlement-Verlauf</h3><div id="prices"></div></div>
-        <div><h3>Terminkurve</h3><div id="curve"></div></div>
+      <h2>4RUP · JE00B2NFV803</h2>
+      <p id="market-status"></p>
+      <p><a href="https://live.deutsche-boerse.com/en/etf/wisdomtree-cocoa-2x-daily-leveraged-etc">Kurs bei der Deutschen Börse ansehen</a></p>
+      <div id="internal" hidden>
+        <h3>Letzter ausgeführter Handel je Tag · EUR</h3><div id="prices"></div>
+        <h3>Prognose · 80-%-Modellintervall</h3><div id="forecasts"></div>
+        <p>Der Median entspricht dem letzten Kurs. Die Schwankungsbreite basiert auf 60 Tagesrenditen. Der tägliche Hebel ist im ETC bereits enthalten.</p>
+        <h3>Walk-forward-Backtest</h3><div id="backtest"></div>
+        <h3>Saisonalität</h3><div id="seasonality"></div>
       </div>
-      <h3>Prognose</h3><div id="forecasts"></div>
-      <h3>Walk-forward-Backtest</h3><div id="backtest"></div>
-      <h3>Saisonalität der historischen Settlements</h3><div id="seasonality"></div>
-      <h3>Prognosehistorie</h3><div id="archive"></div>
     </section>
     <div class="columns">
       <section class="panel"><h2>Cocoa Supply Risk Index</h2><div id="risk-chart"></div><div id="factors"></div><div id="changes"></div></section>

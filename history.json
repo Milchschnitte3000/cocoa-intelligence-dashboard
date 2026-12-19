@@ -11,5 +11,12 @@
       }
     },
     "forecasts": {}
+  },
+  {
+    "timestamp": "2026-12-19T15:12:28.806717+00:00",
+    "risk": null,
+    "coverage": 0.3,
+    "changes": {},
+    "forecasts": {}
   }
 ]

@@ -1,7 +1,7 @@
 "use strict";
 
 const $ = id => document.getElementById(id);
-const number = value => new Intl.NumberFormat("de-AT", {maximumFractionDigits: 2}).format(value);
+const number = value => new Intl.NumberFormat("de-AT", {maximumFractionDigits: 3}).format(value);
 const shown = value => value == null ? "—" : typeof value === "number" ? number(value) : String(value);
 
 function element(tag, value) {
@@ -135,45 +135,26 @@ function dashboard(report, history) {
   }).format(new Date(report.timestamp)) + " (Wien)";
   $("risk").textContent = shown(report.risk);
   $("coverage").textContent = number(100 * report.coverage) + " % Datenabdeckung";
-  $("count").textContent = Object.values(report.contracts).filter(item => item.active).length;
-  $("price").textContent = shown(report.curve[0]?.[1]);
-  if (report.curve.length) $("nearest").textContent = report.curve[0][2] + " · GBP/t · " + report.curve[0][3];
-
-  const contracts = Object.entries(report.contracts).sort((a, b) => a[1].expiry.localeCompare(b[1].expiry));
-  const select = $("contract");
-  if (contracts.length) {
-    select.disabled = false;
-    select.replaceChildren(...contracts.map(([name, row]) => {
-      const option = element("option", name + (row.active ? "" : " · abgelaufen"));
-      option.value = name;
-      return option;
-    }));
-    select.value = contracts.find(([, row]) => row.active)?.[0] ?? contracts[0][0];
-  }
-  table("market-table", ["Kontrakt", "Fälligkeit", "GBP/t", "Settlement vom", "7 Tage %", "Status"],
-    contracts.map(([name, row]) => [name, row.expiry, row.last_settlement, row.as_of, row.week_pct, row.status]));
-  chart("curve", report.curve, "GBP/t");
-  function marketDetails() {
-    const row = report.contracts[select.value];
-    chart("prices", row?.settlements.slice(-252) ?? [], "GBP/t");
-    table("forecasts", ["Horizont", "Zieltermin", "Median GBP/t", "80-%-Modellintervall GBP/t"],
+  const row = report.contracts["4RUP"];
+  $("count").textContent = shown(report.instrument.count);
+  $("price").textContent = row ? shown(row.last_settlement) : "Intern";
+  $("nearest").textContent = "Xetra · " + (report.instrument.as_of ?? "Noch kein Handel erfasst");
+  $("market-status").textContent = report.status["4RUP · Xetra · EUR"] +
+    (row ? " · Tagesdatei, kein amtlicher Schlusskurs" : " · Kurse und Prognosen sind nur privat verfügbar.");
+  if (row) {
+    $("internal").hidden = false;
+    chart("prices", row?.settlements.slice(-252) ?? [], "EUR");
+    table("forecasts", ["Horizont", "Zieltermin", "Median EUR", "80-%-Modellintervall EUR"],
       forecasts(row?.horizons), "Für diese Auswahl liegen keine Prognosen vor.");
     const results = Object.entries(row?.backtest ?? {}).flatMap(([label, result]) => {
       return result.n ? ["Modell 60", "Referenz 252"].map(model => [label, model, result.n,
-        result[model]["MAE GBP/t"], number(result[model].Trefferquote * 100) + " %", result[model].Intervallscore]) :
+        result[model]["MAE EUR"], number(result[model].Trefferquote * 100) + " %", result[model].Intervallscore]) :
         [[label, "—", 0, "—", "—", "—"]];
     });
-    table("backtest", ["Horizont", "Modell", "N", "MAE GBP/t", "Abdeckung", "Intervallscore"], results);
+    table("backtest", ["Horizont", "Modell", "N", "MAE EUR", "Abdeckung", "Intervallscore"], results);
     table("seasonality", ["Kalendermonat", "N", "Mittlere Log-Rendite %", "Volatilität %"],
       (row?.seasonality ?? []).map(item => [item.month, item.n, item.mean_pct, item.vol_pct]));
-    const archived = history.slice(-20).reverse().flatMap(snapshot => {
-      const old = snapshot.forecasts?.[select.value];
-      return forecasts(old?.horizons).filter(item => item[2] != null).map(item => [snapshot.timestamp.slice(0, 16), ...item]);
-    });
-    table("archive", ["Erstellt (UTC)", "Horizont", "Zieltermin", "Median GBP/t", "Modellintervall"], archived);
   }
-  select.addEventListener("change", marketDetails);
-  marketDetails();
 
   chart("risk-chart", history.filter(row => row.risk != null).slice(-1000).map(row => [row.timestamp, row.risk]), "Punkte", [0, 100]);
   table("factors", ["Faktor", "Stand", "Score", "Einordnung"], Object.entries(report.factors).map(
