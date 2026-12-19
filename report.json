@@ -1,0 +1,403 @@
+{
+  "timestamp": "2026-12-19T14:34:45.410829+00:00",
+  "date": "2026-12-19",
+  "risk": null,
+  "coverage": 0.3,
+  "factors": {
+    "climate": {
+      "score": 5.2,
+      "as_of": "2026-12-06",
+      "source": "https://power.larc.nasa.gov/api/temporal/daily/point",
+      "reason": "NASA POWER · Extremniederschlag, Wasserstress und Hitze. Krankheitskomponente fehlt."
+    }
+  },
+  "weather": {
+    "Côte d’Ivoire": {
+      "source": "https://power.larc.nasa.gov/api/temporal/daily/point",
+      "as_of": "2026-12-06",
+      "start": "2026-11-06",
+      "days": 31,
+      "rain_mm": 110.9,
+      "dry_days": 7,
+      "hot_days": 11,
+      "root_wetness": 0.53,
+      "components": {
+        "Starkregen": 0,
+        "Wasserstress": 0,
+        "Hitze": 35.5
+      },
+      "score": 10.4
+    },
+    "Ghana": {
+      "source": "https://power.larc.nasa.gov/api/temporal/daily/point",
+      "as_of": "2026-12-06",
+      "start": "2026-11-06",
+      "days": 31,
+      "rain_mm": 93.9,
+      "dry_days": 7,
+      "hot_days": 0,
+      "root_wetness": 0.694,
+      "components": {
+        "Starkregen": 0,
+        "Wasserstress": 0,
+        "Hitze": 0
+      },
+      "score": 0.0
+    },
+    "Nigeria": {
+      "source": "https://power.larc.nasa.gov/api/temporal/daily/point",
+      "as_of": "2026-12-06",
+      "start": "2026-11-06",
+      "days": 31,
+      "rain_mm": 131.4,
+      "dry_days": 9,
+      "hot_days": 0,
+      "root_wetness": 0.867,
+      "components": {
+        "Starkregen": 0,
+        "Wasserstress": 0,
+        "Hitze": 0
+      },
+      "score": 0.0
+    },
+    "Kamerun": {
+      "source": "https://power.larc.nasa.gov/api/temporal/daily/point",
+      "as_of": "2026-12-06",
+      "start": "2026-11-06",
+      "days": 31,
+      "rain_mm": 41.5,
+      "dry_days": 22,
+      "hot_days": 0,
+      "root_wetness": 0.611,
+      "components": {
+        "Starkregen": 0,
+        "Wasserstress": 0,
+        "Hitze": 0
+      },
+      "score": 0.0
+    },
+    "Ecuador": {
+      "source": "https://power.larc.nasa.gov/api/temporal/daily/point",
+      "as_of": "2026-12-06",
+      "start": "2026-11-06",
+      "days": 31,
+      "rain_mm": 460.6,
+      "dry_days": 8,
+      "hot_days": 0,
+      "root_wetness": 0.83,
+      "components": {
+        "Starkregen": 80.6,
+        "Wasserstress": 0,
+        "Hitze": 0
+      },
+      "score": 28.5
+    },
+    "Indonesien": {
+      "source": "https://power.larc.nasa.gov/api/temporal/daily/point",
+      "as_of": "2026-12-06",
+      "start": "2026-11-06",
+      "days": 31,
+      "rain_mm": 296.2,
+      "dry_days": 16,
+      "hot_days": 0,
+      "root_wetness": 0.633,
+      "components": {
+        "Starkregen": 48.4,
+        "Wasserstress": 0,
+        "Hitze": 0
+      },
+      "score": 17.1
+    },
+    "Brasilien": {
+      "source": "https://power.larc.nasa.gov/api/temporal/daily/point",
+      "as_of": "2026-12-06",
+      "start": "2026-11-06",
+      "days": 31,
+      "rain_mm": 111.0,
+      "dry_days": 16,
+      "hot_days": 8,
+      "root_wetness": 0.607,
+      "components": {
+        "Starkregen": 0,
+        "Wasserstress": 0,
+        "Hitze": 25.8
+      },
+      "score": 7.6
+    }
+  },
+  "ocean": {
+    "Niño-3.4": {
+      "as_of": "2026-06-01",
+      "value": 1.44,
+      "unit": "°C",
+      "source": "https://www.cpc.ncep.noaa.gov/data/indices/ersst5.nino.mth.91-20.ascii",
+      "stale": true
+    },
+    "Atlantic Niño (ATL3)": {
+      "as_of": "2026-11-01",
+      "value": 0.86,
+      "unit": "°C",
+      "source": "https://www.cpc.ncep.noaa.gov/products/international/ocean_monitoring/IODMI/ATL3_month.html",
+      "stale": false
+    },
+    "CFTC": {
+      "series": "Managed Money netto · ICE Futures U.S. Cocoa",
+      "source": "https://publicreporting.cftc.gov/resource/72hh-3qpy.json",
+      "observations": [
+        {
+          "as_of": "2026-12-16",
+          "value": -18531.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-12-14",
+          "value": -15980.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-12-08",
+          "value": -15365.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-12-01",
+          "value": -16431.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-11-24",
+          "value": -15974.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-11-17",
+          "value": -19213.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-11-10",
+          "value": -18845.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-11-03",
+          "value": -12253.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-10-27",
+          "value": -10940.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-10-20",
+          "value": -8821.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-10-13",
+          "value": -11921.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-10-06",
+          "value": -11052.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-09-29",
+          "value": -16022.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-09-22",
+          "value": -16406.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-09-15",
+          "value": -9539.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-09-08",
+          "value": -8757.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-09-01",
+          "value": -4750.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-08-25",
+          "value": -10458.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-08-18",
+          "value": -9371.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-08-11",
+          "value": -6667.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-08-04",
+          "value": -4670.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-07-28",
+          "value": -8773.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-07-21",
+          "value": -6976.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-07-14",
+          "value": -7114.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-07-07",
+          "value": -5864.0,
+          "unit": "Kontrakte"
+        },
+        {
+          "as_of": "2026-06-30",
+          "value": -10525.0,
+          "unit": "Kontrakte"
+        }
+      ]
+    }
+  },
+  "contracts": {},
+  "curve": [],
+  "metrics": {},
+  "news": [
+    {
+      "title": "COCOA (THEOBROMA CACAO L.) CHARACTERIZATION FOR MORPHOLOGICAL TRAITS AND DROUGHT RESISTANCE GENES IN BANGKA BELITUNG, INDONESIA",
+      "source": "https://doi.org/10.54910/sabrao2026.58.5.38",
+      "date": "2026-10-31",
+      "note": "Crossref · bibliografischer Treffer"
+    },
+    {
+      "title": "Presencia de hongos patógenos en plántulas de cacao (&lt;i&gt;Theobroma cacao&lt;/i&gt; L.) producidas en sustratos y suelo en vivero",
+      "source": "https://doi.org/10.64678/ypspnt36",
+      "date": "2026-10-30",
+      "note": "Crossref · bibliografischer Treffer"
+    },
+    {
+      "title": "Percepción de sostenibilidad en sistemas de producción de cacao(Theobroma cacao L.) de la asociación Kallari en la parroquia Talag,cantón Tena",
+      "source": "https://doi.org/10.59410/preprint-uea-vamb2324ep31-265",
+      "date": "2026-10-23",
+      "note": "Crossref · bibliografischer Treffer"
+    },
+    {
+      "title": "Phenotypic diversity of cocoa (Theobroma cacao L.) based on morphological characterization descriptors in major cocoa-growing areas of Tanzania",
+      "source": "https://doi.org/10.12692/ijb/29.4.102-111",
+      "date": "2026-10-12",
+      "note": "Crossref · bibliografischer Treffer"
+    },
+    {
+      "title": "Estándar DRIS: una herramienta para evaluar el estado nutricional del cacao (Theobroma cacao L.) en Colombia",
+      "source": "https://doi.org/10.15446/acag.v74n3.125069",
+      "date": "2026-10-09",
+      "note": "Crossref · bibliografischer Treffer"
+    },
+    {
+      "title": "Aplicación móvil basada en visión artificial y regresión lineal para el reconocimiento del estado de madurez y el pronóstico de rendimiento en cultivos de cacao (Theobroma cacao L): estudio de caso en la Finca Mendoza, E",
+      "source": "https://doi.org/10.63688/xq1wz063",
+      "date": "2026-10-08",
+      "note": "Crossref · bibliografischer Treffer"
+    },
+    {
+      "title": "Nematodos asociados al cacao (Theobroma cacao) en Ahuachapán, La Libertad y San Vicente, El Salvador",
+      "source": "https://doi.org/10.66778/rm.v09ed01.06",
+      "date": "2026-09-22",
+      "note": "Crossref · bibliografischer Treffer"
+    },
+    {
+      "title": "Contaminación por cadmio en almendras de cacao (Theobroma cacao L.) procedentes del cantón Quinindé, Ecuador",
+      "source": "https://doi.org/10.55813/gaea/rcym/v4/n3/263",
+      "date": "2026-09-20",
+      "note": "Crossref · bibliografischer Treffer"
+    },
+    {
+      "title": "Cascade valorization of coffee pulp (Coffeaarabica L.), cocoa bean husk, and cocoa podhusk (Theobroma cacao L.) through multicriteriadecision analysis",
+      "source": "https://doi.org/10.32854/x9y0q298",
+      "date": "2026-09-11",
+      "note": "Crossref · bibliografischer Treffer"
+    },
+    {
+      "title": "Research trends on the food use of cocoa mucilage (Theobroma cacao L): a bibliometric analysis",
+      "source": "https://doi.org/10.63688/cggfj371",
+      "date": "2026-09-02",
+      "note": "Crossref · bibliografischer Treffer"
+    },
+    {
+      "title": "APLICACIÓN DE Saccharomyces cerevisiae Y EXTRACTOS FRUTALES EN LA POSCOSECHA DEL CACAO (Theobroma Cacao L.) COMO ESTRATEGIA PARA MEJORAR LA CALIDAD DEL GRANO Y EL PERFIL SENSORIAL DE LA PASTA DE CACAO",
+      "source": "https://doi.org/10.56519/g661b453",
+      "date": "2026-08-25",
+      "note": "Crossref · bibliografischer Treffer"
+    }
+  ],
+  "status": {
+    "Côte d’Ivoire": "OK",
+    "Ghana": "OK",
+    "Nigeria": "OK",
+    "Kamerun": "OK",
+    "Ecuador": "OK",
+    "Indonesien": "OK",
+    "Brasilien": "OK",
+    "Niño-3.4": "Veraltet (Stand 2026-06-01)",
+    "Atlantic Niño (ATL3)": "OK",
+    "CFTC": "OK",
+    "Crossref": "OK",
+    "Normalisierter Feed": "Nicht konfiguriert",
+    "CHIRPS · Côte d’Ivoire": "Abruf fehlgeschlagen (ConnectionError)",
+    "CHIRPS · Ghana": "Abruf fehlgeschlagen (ConnectionError)",
+    "ICE London Cocoa": "Aktuelle Kurse fehlen",
+    "Validierung": "0 Eingaben verworfen"
+  },
+  "scenarios": {
+    "Bullisch": [
+      "Ernteschäden bei anhaltender Hitze oder Wasserstress",
+      "Rückläufige Lagerbestände bei stabiler Verarbeitung"
+    ],
+    "Bärisch": [
+      "Erholung der Produktion und Hafenanlieferungen",
+      "Schwächere Verarbeitung bei steigenden Lagerbeständen"
+    ]
+  },
+  "sources": [
+    "https://doi.org/10.12692/ijb/29.4.102-111",
+    "https://doi.org/10.15446/acag.v74n3.125069",
+    "https://doi.org/10.32854/x9y0q298",
+    "https://doi.org/10.54910/sabrao2026.58.5.38",
+    "https://doi.org/10.55813/gaea/rcym/v4/n3/263",
+    "https://doi.org/10.56519/g661b453",
+    "https://doi.org/10.59410/preprint-uea-vamb2324ep31-265",
+    "https://doi.org/10.63688/cggfj371",
+    "https://doi.org/10.63688/xq1wz063",
+    "https://doi.org/10.64678/ypspnt36",
+    "https://doi.org/10.66778/rm.v09ed01.06",
+    "https://power.larc.nasa.gov/api/temporal/daily/point",
+    "https://publicreporting.cftc.gov/resource/72hh-3qpy.json",
+    "https://www.cpc.ncep.noaa.gov/data/indices/ersst5.nino.mth.91-20.ascii",
+    "https://www.cpc.ncep.noaa.gov/products/international/ocean_monitoring/IODMI/ATL3_month.html"
+  ],
+  "climate_weights": {
+    "Starkregen": 0.3,
+    "Wasserstress": 0.3,
+    "Hitze": 0.25,
+    "Krankheiten": 0.15
+  },
+  "dashboard": "https://milchschnitte3000.github.io/cocoa-intelligence-dashboard/"
+}

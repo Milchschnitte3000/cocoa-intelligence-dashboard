@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Cocoa Intelligence</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="mast"><a href="./" class="brand"><span>CI</span> Cocoa Intelligence</a>
+    <nav aria-label="Dashboard"><a href="#markt">Markt</a><a href="#klima">Klima</a><a href="#daten">Datenquellen</a></nav>
+  </header>
+  <main>
+    <div class="heading"><div><p class="eyebrow">ICE FUTURES EUROPE · LONDON</p>
+      <h1>Kakaomarkt</h1></div><p id="freshness" role="status">Dashboard lädt …</p></div>
+    <div class="cards">
+      <section><h2>Versorgungsrisiko</h2><strong id="risk">—</strong><small>Index 0–100 · <span id="coverage">Datenabdeckung —</span></small></section>
+      <section><h2>Nächster verfügbarer Kontrakt</h2><strong id="price">—</strong><small id="nearest">Settlement · GBP/t</small></section>
+      <section><h2>Aktive Kontrakte</h2><strong id="count">—</strong><small>London · bis Dezember 2028</small></section>
+    </div>
+    <section class="panel" id="markt">
+      <div class="section-head"><h2>London Cocoa Futures</h2><label>Kontrakt <select id="contract" disabled><option>Keine Daten</option></select></label></div>
+      <div id="market-table"></div>
+      <div class="columns">
+        <div><h3>Settlement-Verlauf</h3><div id="prices"></div></div>
+        <div><h3>Terminkurve</h3><div id="curve"></div></div>
+      </div>
+      <h3>Prognose</h3><div id="forecasts"></div>
+      <h3>Walk-forward-Backtest</h3><div id="backtest"></div>
+      <h3>Saisonalität der historischen Settlements</h3><div id="seasonality"></div>
+      <h3>Prognosehistorie</h3><div id="archive"></div>
+    </section>
+    <div class="columns">
+      <section class="panel"><h2>Cocoa Supply Risk Index</h2><div id="risk-chart"></div><div id="factors"></div><div id="changes"></div></section>
+      <section class="panel"><h2>Fundamentale Szenarien</h2><p>Qualitative Bedingungen ohne Wahrscheinlichkeitsgewichte.</p><div id="scenarios"></div></section>
+    </div>
+    <section class="panel" id="klima"><h2>Regionales Klima</h2><p>NASA POWER · Punktwerte. Heuristische Klimakomponenten für Starkregen, Wasserstress, Hitze und Krankheiten.</p><div id="weights"></div><div id="weather"></div><div id="ocean"></div></section>
+    <section class="panel"><h2>Lagerbestände, Angebot und Nachfrage</h2><div id="metrics"></div></section>
+    <section class="panel"><h2>Nachrichten und Forschung</h2><div id="news"></div><div id="ai"></div></section>
+    <section class="panel" id="daten"><h2>Datenquellen und Systemstatus</h2><div id="status"></div><ul id="sources"></ul><div class="downloads"><a href="report.json">Aktueller Datensatz</a><a href="history.json">Vollständige Historie</a></div></section>
+  </main>
+</body>
+</html>
