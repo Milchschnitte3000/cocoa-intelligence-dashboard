@@ -1,4 +1,45 @@
 function insights(row) {
+  if (row.signal) {
+    const root = $("signals");
+    const grid = element("div");
+    grid.className = "columns";
+    root.append(element("h3", "Richtung · experimenteller Vergleich mit v4"), grid);
+    for (const [label, result] of Object.entries(row.signal.horizons)) {
+      const tile = element("section");
+      tile.className = "signal";
+      const t = result.test;
+      tile.append(element("small", label + " · ab Januar 2026"),
+        element("h2", result.direction === "steigend" ? "↗ Steigend" : "↘ Fallend"));
+      for (const [model, hits] of [["v4", t.old], ["Neu", t.hits]]) {
+        const line = element("div");
+        const bar = element("progress");
+        bar.max = t.n;
+        bar.value = hits;
+        bar.setAttribute("aria-label", label + " " + model);
+        line.append(element("span", model), bar, element("span", hits + "/" + t.n + " · " +
+          number(+(100 * hits / t.n).toFixed(1)) + " %"));
+        tile.append(line);
+      }
+      tile.append(element("small", "95-%-Intervall der Differenz · " + t.delta95.map(number).join(" bis ") + " Prozentpunkte"));
+      grid.append(tile);
+    }
+    root.append(element("p", "Eigenständiges Richtungssignal mit regionaler Verarbeitung. Kein gesicherter Vorteil. Die EUR-Mediane und Intervalle stammen weiter aus v4."));
+    const details = element("details");
+    details.append(element("summary", "Regionale Daten und Berichtsstände"));
+    for (const [name, info] of Object.entries(row.signal.sources)) {
+      const line = element("p");
+      line.append(sourceLink(info.url, name + " ↗"), " · " + info.date + " · " + number(info.value) +
+        (name === "ENSO" ? " % El Niño im dritten Saisonfenster" : " % zum Vorjahr"));
+      details.append(line);
+    }
+    details.append(element("small", "ECA, CAA und NCA melden Verarbeitung. Fehlende oder veraltete Werte werden im Modell neutral ersetzt. Hafenmeldungen und ENSO dienen der Einordnung."));
+    for (const [date, name, text, url] of row.signal.notes ?? []) {
+      const line = element("p");
+      line.append(sourceLink(url, name + " · " + date), " · " + text);
+      details.append(line);
+    }
+    root.append(details);
+  }
   const values = Object.entries(row.horizons).filter(([, h]) => h.median != null);
   const max = Math.max(...values.map(([, h]) => h.high80));
   const min = Math.min(...values.map(([, h]) => h.low80));
