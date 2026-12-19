@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-19T15:12:28.806717+00:00",
+  "timestamp": "2026-12-19T19:27:03.736846+00:00",
   "date": "2026-12-19",
   "risk": null,
   "coverage": 0.3,
@@ -26,7 +26,15 @@
         "Wasserstress": 0,
         "Hitze": 35.5
       },
-      "score": 10.4
+      "score": 10.4,
+      "chirps": {
+        "as_of": "2025-02-01",
+        "value": 53.3,
+        "normal": 53.2,
+        "anomaly_pct": 0.1,
+        "stale": true,
+        "source": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/chirps20GlobalMonthlyP05.html"
+      }
     },
     "Ghana": {
       "source": "https://power.larc.nasa.gov/api/temporal/daily/point",
@@ -42,7 +50,15 @@
         "Wasserstress": 0,
         "Hitze": 0
       },
-      "score": 0.0
+      "score": 0.0,
+      "chirps": {
+        "as_of": "2025-02-01",
+        "value": 52.6,
+        "normal": 55.4,
+        "anomaly_pct": -5.1,
+        "stale": true,
+        "source": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/chirps20GlobalMonthlyP05.html"
+      }
     },
     "Nigeria": {
       "source": "https://power.larc.nasa.gov/api/temporal/daily/point",
@@ -279,18 +295,12 @@
   },
   "contracts": {},
   "instrument": {
-    "count": 1,
+    "count": 254,
     "as_of": "2026-12-18"
   },
   "curve": [],
   "metrics": {},
   "news": [
-    {
-      "title": "COCOA (THEOBROMA CACAO L.) CHARACTERIZATION FOR MORPHOLOGICAL TRAITS AND DROUGHT RESISTANCE GENES IN BANGKA BELITUNG, INDONESIA",
-      "source": "https://doi.org/10.54910/sabrao2026.58.5.38",
-      "date": "2026-10-31",
-      "note": "Crossref · bibliografischer Treffer"
-    },
     {
       "title": "Presencia de hongos patógenos en plántulas de cacao (&lt;i&gt;Theobroma cacao&lt;/i&gt; L.) producidas en sustratos y suelo en vivero",
       "source": "https://doi.org/10.64678/ypspnt36",
@@ -319,6 +329,12 @@
       "title": "Aplicación móvil basada en visión artificial y regresión lineal para el reconocimiento del estado de madurez y el pronóstico de rendimiento en cultivos de cacao (Theobroma cacao L): estudio de caso en la Finca Mendoza, E",
       "source": "https://doi.org/10.63688/xq1wz063",
       "date": "2026-10-08",
+      "note": "Crossref · bibliografischer Treffer"
+    },
+    {
+      "title": "Evaluación de la Embriogénesis Somática en genotipos salvadoreños de Cacao (Theobroma cacao L.)",
+      "source": "https://doi.org/10.66778/ra.a10n29.02",
+      "date": "2026-10-06",
       "note": "Crossref · bibliografischer Treffer"
     },
     {
@@ -365,9 +381,9 @@
     "CFTC": "OK",
     "Crossref": "OK",
     "Normalisierter Feed": "Nicht konfiguriert",
-    "CHIRPS · Côte d’Ivoire": "Abruf fehlgeschlagen (ConnectionError)",
-    "CHIRPS · Ghana": "Abruf fehlgeschlagen (ConnectionError)",
-    "4RUP · Xetra · EUR": "Historie im Aufbau · 1/61 Handelstage",
+    "CHIRPS · Côte d’Ivoire": "Veraltet (Stand 2025-02-01)",
+    "CHIRPS · Ghana": "Veraltet (Stand 2025-02-01)",
+    "4RUP · Xetra · EUR": "80-%-Modellintervall, empirisch unkalibriert",
     "Validierung": "0 Eingaben verworfen"
   },
   "scenarios": {
@@ -381,16 +397,17 @@
     ]
   },
   "sources": [
+    "https://coastwatch.pfeg.noaa.gov/erddap/griddap/chirps20GlobalMonthlyP05.html",
     "https://doi.org/10.12692/ijb/29.4.102-111",
     "https://doi.org/10.15446/acag.v74n3.125069",
     "https://doi.org/10.32854/x9y0q298",
-    "https://doi.org/10.54910/sabrao2026.58.5.38",
     "https://doi.org/10.55813/gaea/rcym/v4/n3/263",
     "https://doi.org/10.56519/g661b453",
     "https://doi.org/10.59410/preprint-uea-vamb2324ep31-265",
     "https://doi.org/10.63688/cggfj371",
     "https://doi.org/10.63688/xq1wz063",
     "https://doi.org/10.64678/ypspnt36",
+    "https://doi.org/10.66778/ra.a10n29.02",
     "https://doi.org/10.66778/rm.v09ed01.06",
     "https://mfs.deutsche-boerse.com/DETR-posttrade",
     "https://power.larc.nasa.gov/api/temporal/daily/point",

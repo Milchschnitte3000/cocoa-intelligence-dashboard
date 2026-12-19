@@ -140,7 +140,7 @@ function dashboard(report, history) {
   $("price").textContent = row ? shown(row.last_settlement) : "Intern";
   $("nearest").textContent = "Xetra · " + (report.instrument.as_of ?? "Noch kein Handel erfasst");
   $("market-status").textContent = report.status["4RUP · Xetra · EUR"] +
-    (row ? " · Tagesdatei, kein amtlicher Schlusskurs" : " · Kurse und Prognosen sind nur privat verfügbar.");
+    (row ? " · " + (row.historical_closes || 0) + " historische Schlusskurse, übrige Tage letzter Handel" : " · Kurse und Prognosen sind nur privat verfügbar.");
   if (row) {
     $("internal").hidden = false;
     chart("prices", row?.settlements.slice(-252) ?? [], "EUR");
