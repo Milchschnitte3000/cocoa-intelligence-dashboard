@@ -40,8 +40,20 @@
     <section class="panel" id="trading" hidden>
       <p class="eyebrow">4RUP · Historische Simulation</p>
       <h2>Was wäre aus 10.000 € geworden?</h2>
-      <label id="mode-label">Vergleich <select id="trade-mode"><option value="risk">90 Tage mit Schutzregeln</option><option value="basic">Grundstrategien</option></select></label>
+      <label id="mode-label">Vergleich <select id="trade-mode"><option value="opt">90 Tage · Stopp und Teilverkauf</option><option value="risk">90 Tage mit Schutzregeln</option><option value="basic">Grundstrategien</option></select></label>
       <p id="trade-summary"></p>
+      <div id="optimize" hidden>
+        <p id="limits"></p><div id="opt-table"></div>
+        <p>Der Stopp folgt dem höchsten Tageskurs seit Kauf. „Ab Gewinn“ ist der Kursanstieg seit Einstieg, „Verkaufen“ der einmalig verkaufte Anteil. Alle Varianten steigen sofort voll ein. Ausführung zum nächsten Tageskurs. Der Verlust kann den Stoppabstand übersteigen.</p>
+        <details><summary>Hätte die Auswahl Ende 2025 auch danach funktioniert?</summary>
+          <p>Nur mit Daten bis Ende 2025 wurde die höchste Rendite im Haupttest gesucht. Diese Regel startet 2026 mit frischen 10.000 €. Die wenigen Käufe reichen für eine verlässliche Bewertung nicht aus.</p>
+          <div id="opt-test"></div>
+        </details>
+        <details><summary>Welche Alternativen gab es bei weniger Risiko?</summary>
+          <p id="opt-note"></p><div id="opt-edge"></div>
+          <p>Jede Zeile zeigt die höchste Rendite bis zum jeweiligen Rückgang. Bei Gleichstand steht hier eine Regel stellvertretend. Diese Grenzen sind erst im Rückblick bekannt.</p>
+        </details>
+      </div>
       <details id="risk-rules"><summary>Wie funktionieren die drei Regeln?</summary>
         <p><b>Gleitender Stopp</b> · Liegt der Tageskurs mindestens 25 % unter dem höchsten Tageskurs seit Kauf, wird der Rest verkauft. Ein neuer Einstieg erfordert erst ein negatives und dann ein positives Signal.</p>
         <p><b>Staffelkauf</b> · Das Geld wird auf drei Käufe verteilt, jeweils fünf Handelstage auseinander. Gekauft wird nur bei weiter positivem Signal.</p>

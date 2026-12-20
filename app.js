@@ -455,12 +455,25 @@ function tradeView(row) {
   $("trading").hidden=false;
   const mode=$("trade-mode");
   $("mode-label").hidden=!t.risk;
-  mode.onchange=()=>drawTrades(t,mode.value==="risk" && !!t.risk,day,euro,pct);
+  if (!t.optimization) mode.value=t.risk?"risk":"basic";
+  mode.onchange=()=>drawTrades(t,mode.value==="risk" && !!t.risk,day,euro,pct,mode.value==="opt" && t.optimization);
   mode.onchange();
 }
 
-function drawTrades(t,risk,day,euro,pct){
-  const variants=risk ? {"90 Tage ohne Schutz":t.variants["90 Tage"],...t.risk} : t.variants;
+function drawTrades(t,risk,day,euro,pct,opt){
+  const variants=opt ? {"90 Tage ohne Schutz":t.variants["90 Tage"],"Bisher · 25 / 50 / 50":t.risk["Stopp + Teilverkauf"],...opt.variants}
+    : risk ? {"90 Tage ohne Schutz":t.variants["90 Tage"],...t.risk} : t.variants;
+  $("optimize").hidden=!opt;
+  if(opt){
+    const heads=["Stopp","Ab Gewinn","Verkaufen","Rendite","Rückgang"];
+    const fields=v=>[number(v.stop)+" %",pct(v.gain),number(v.share)+" %",pct(v.net),pct(v.drawdown)];
+    $("limits").textContent=(opt.selected["Bis 30 % Rückgang"] ? "" : "Im Haupttest hielt keine Variante den Rückgang bei höchstens 30 %. ")+
+      "Die folgenden Regeln wurden rückblickend ausgewählt. Schon ein einzelner Verkauf kann die Rangfolge verändern.";
+    table("opt-table",["Auswahl",...heads,"Teilverkäufe"],Object.entries(opt.selected).map(([name,v])=>[name,...fields(v),v.sales]));
+    table("opt-test",["Test ab 2026","Rendite","Rückgang","Käufe"],Object.entries(opt.validation).map(([name,v])=>[name,pct(v.net),pct(v.drawdown),v.entries]),"Noch keine Daten.");
+    $("opt-note").textContent=number(opt.initial)+" Kombinationen mit 10 bis 50 % Stopp, 10 bis 150 % Kursgewinn und 10 bis 90 % Teilverkauf. Die nachträgliche Erweiterung auf bis zu 300 % Kursgewinn ergibt insgesamt "+number(opt.count)+" Kombinationen.";
+    table("opt-edge",heads,opt.frontier.map(fields));
+  }
   const rows=Object.entries(variants), best=rows.reduce((a,b)=>a[1].end>b[1].end?a:b);
   const safest=rows.reduce((a,b)=>a[1].drawdown>b[1].drawdown?a:b);
   $("risk-rules").hidden=!risk;
@@ -498,7 +511,7 @@ function drawTrades(t,risk,day,euro,pct){
     plot.append(path);
     const toggle=element("button",name);
     toggle.style.color=colors[i];
-    const visible=!risk || i===0 || i===1 || name===best[0] || name===safest[0];
+    const visible=(!risk && !opt) || i===0 || (risk && i===1) || name===best[0] || name===safest[0] || name==="Bis 35 % Rückgang";
     toggle.setAttribute("aria-pressed",String(visible));
     path.style.display=visible?"":"none";
     toggle.onclick=()=>{
