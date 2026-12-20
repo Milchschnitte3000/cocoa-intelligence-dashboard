@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20T20:29:57.960878+00:00",
+  "timestamp": "2026-12-20T21:31:08.566727+00:00",
   "date": "2026-12-20",
   "risk": null,
   "coverage": 0.3,
@@ -26,7 +26,15 @@
         "Wasserstress": 0,
         "Hitze": 32.3
       },
-      "score": 9.5
+      "score": 9.5,
+      "chirps": {
+        "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/africa/bils/",
+        "value": 39,
+        "normal": 62.1,
+        "as_of": "2026-11-01",
+        "stale": false,
+        "anomaly_pct": -37.2
+      }
     },
     "Ghana": {
       "source": "https://power.larc.nasa.gov/api/temporal/daily/point",
@@ -42,7 +50,15 @@
         "Wasserstress": 0,
         "Hitze": 0
       },
-      "score": 0.0
+      "score": 0.0,
+      "chirps": {
+        "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/africa/bils/",
+        "value": 164,
+        "normal": 77.8,
+        "as_of": "2026-11-01",
+        "stale": false,
+        "anomaly_pct": 110.8
+      }
     },
     "Nigeria": {
       "source": "https://power.larc.nasa.gov/api/temporal/daily/point",
@@ -4278,7 +4294,7 @@
     "CFTC": "OK",
     "Crossref": "OK",
     "Normalisierter Feed": "Nicht konfiguriert",
-    "CHIRPS v3": "Abruf fehlgeschlagen (ConnectTimeout)",
+    "CHIRPS v3": "OK",
     "4RUP · Xetra · EUR": "Empirische Gewichte · 80-%-Intervall ohne nachträgliche Anpassung",
     "Validierung": "0 Eingaben verworfen"
   },
@@ -4294,6 +4310,7 @@
   },
   "sources": [
     "https://api.open-meteo.com/v1/forecast",
+    "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/africa/bils/",
     "https://doi.org/10.12692/ijb/29.4.102-111",
     "https://doi.org/10.15446/acag.v74n3.125069",
     "https://doi.org/10.32854/x9y0q298",
