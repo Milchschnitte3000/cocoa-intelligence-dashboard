@@ -15,6 +15,15 @@
   <main>
     <div class="heading"><div><p class="eyebrow">XETRA · 4RUP · EUR</p>
       <h1>Kakao <em>4RUP</em></h1><p>WisdomTree Cocoa 2× Daily Leveraged</p></div><p id="freshness" role="status">Dashboard lädt …</p></div>
+    <section id="decision" class="panel" hidden>
+      <div class="section-head"><div class="switch"><button aria-pressed="true" id="d30">30 Tage</button><button aria-pressed="false" id="d90">90 Tage</button></div>
+      <label>Rechenbeispiel <input id="amount" type="number" min="1" max="100000000" value="1000" inputmode="decimal"> €</label></div>
+      <div aria-live="polite"><h2 id="verdict"></h2><p id="reason"></p>
+        <div class="outcomes" id="outcomes"></div><div id="range"></div>
+        <div id="odds"></div>
+      </div>
+      <small>Punkt = Median · Strich = Einstieg. 5.000 simulierte Verläufe ohne Orderkosten. Auch größere Verluste sind möglich. Der Hebel wird täglich neu eingestellt.</small>
+    </section>
     <div class="cards">
       <section><h2>Versorgungsrisiko</h2><strong id="risk">—</strong><small>Index 0–100 · <span id="coverage">Datenabdeckung —</span></small></section>
       <section><h2>Tageskurs · EUR</h2><strong id="price">—</strong><small id="nearest">Xetra</small></section>
@@ -25,23 +34,32 @@
       <div id="internal" hidden>
         <div class="columns"><div><h3>Kursverlauf · EUR <select id="period" aria-label="Kurszeitraum"><option value="63">3 Monate</option><option value="252" selected>1 Jahr</option><option value="0">Gesamte Historie</option></select></h3><div id="prices"></div></div>
         <div><h3>Median und 80-%-Intervall · EUR</h3><div id="bands"></div></div></div>
-        <div id="signals"></div>
+        <details><summary>Richtungstreffer und regionale Quellen</summary><div id="signals"></div></details>
         <div id="world"></div>
         <details><summary>Prognosetermine und Modellannahmen</summary><div id="forecasts"></div><p id="direction"></p><p id="model-note"></p></details>
-        <h3>Rücktest · mittlerer absoluter Fehler in Euro</h3><div id="comparison"></div>
+        <details><summary>Modellvergleich und Rücktest</summary><h3>Mittlerer absoluter Fehler in Euro</h3><div id="comparison"></div>
         <details><summary>Alle Modelle und Richtungstreffer</summary><div id="backtest"></div></details>
-        <details><summary>Saisonalität</summary><div id="seasonality"></div></details>
+        <details><summary>Saisonalität</summary><div id="seasonality"></div></details></details>
       </div>
       <p id="market-status"></p>
     </section>
+    <section class="panel" id="klima">
+      <div class="section-head"><h2>Frühwarnung · Anbaugebiete</h2><label>Standort <select id="site"></select></label></div>
+      <p id="alert"></p><div id="days"></div><div id="weeks"></div>
+      <small>Modellwerte an Einzelpunkten · UTC · <a href="https://open-meteo.com/">Open-Meteo</a> und ECMWF, aggregiert und ausgewertet · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+      <details><summary>Alle Standorte und Wetterindikatoren</summary><div id="places"></div><p>Hinweise ab drei Tagen mit mindestens 34 °C, 30 mm Regen am Tag oder 25 mm rechnerischem Wasserdefizit in sieben Tagen. Die ersten Fenster enthalten auch vergangene Tage. Das sind Beobachtungsschwellen, keine Ernteprognosen.</p></details>
+      <details><summary>NASA POWER und Ozeanindizes</summary><div id="weights"></div><div id="weather"></div><div id="ocean"></div></details>
+    </section>
+    <section class="panel"><h2>Kakao-Futures · ICE USA</h2><div id="cot"></div><details><summary>Positionierung der letzten 26 Wochen</summary><div id="cotChart"></div></details></section>
+    <details class="panel"><summary>Versorgungsrisiko und Marktszenarien</summary>
     <div class="columns">
       <section class="panel"><h2>Cocoa Supply Risk Index</h2><div id="risk-chart"></div><div id="factors"></div><div id="changes"></div></section>
       <section class="panel"><h2>Fundamentale Szenarien</h2><p>Qualitative Bedingungen ohne Wahrscheinlichkeitsgewichte.</p><div id="scenarios"></div></section>
     </div>
-    <section class="panel" id="klima"><h2>Regionales Klima</h2><p>NASA POWER · Punktwerte. Heuristische Klimakomponenten für Starkregen, Wasserstress, Hitze und Krankheiten.</p><div id="weights"></div><div id="weather"></div><div id="ocean"></div></section>
-    <section class="panel"><h2>Lagerbestände, Angebot und Nachfrage</h2><div id="metrics"></div></section>
-    <section class="panel"><h2>Nachrichten und Forschung</h2><div id="news"></div><div id="ai"></div></section>
-    <section class="panel" id="daten"><h2>Datenquellen und Systemstatus</h2><div id="status"></div><ul id="sources"></ul><div class="downloads"><a href="report.json">Aktueller Datensatz</a><a href="history.json">Vollständige Historie</a></div></section>
+    </details>
+    <details class="panel" id="metric-panel"><summary>Zusätzliche Marktdaten</summary><div id="metrics"></div></details>
+    <details class="panel"><summary>Nachrichten und Forschung</summary><div id="news"></div><div id="ai"></div></details>
+    <details class="panel" id="daten"><summary>Datenquellen und Systemstatus</summary><div id="status"></div><ul id="sources"></ul><div class="downloads"><a href="report.json">Aktueller Datensatz</a><a href="history.json">Historie</a></div></details>
   </main>
 </body>
 </html>

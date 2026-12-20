@@ -46,3 +46,30 @@ summary{cursor:pointer;color:var(--mint);font-weight:600}
 .signal>div{display:grid;grid-template-columns:34px minmax(30px,1fr) auto;align-items:center;gap:12px;margin:9px 0}
 .signal progress{width:100%;height:12px;accent-color:var(--mint)}
 .signal>div:first-of-type progress{accent-color:var(--mid)}
+#decision{background:linear-gradient(120deg,#172e2a,#20312e 56%,#302e24);border-color:#526357;margin-bottom:16px}
+#decision h2{margin:20px 0 0;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.15;letter-spacing:-.03em;color:#ffe1b8}
+#reason{margin:8px 0 20px;max-width:76ch;color:#e3eae4}
+.switch{background:#0b1b19;border-radius:28px;padding:4px;display:inline-flex}
+.switch button{border:0;color:var(--text);border-radius:24px;padding:9px 18px;font:inherit;background:transparent;cursor:pointer}
+.switch button[aria-pressed=true]{color:#102721;background:var(--mint);font-weight:650}
+#amount{width:7em;padding:8px;color:var(--text);font:inherit;border:1px solid #718981;background:#122320;border-radius:8px}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.outcomes strong{display:block;font-size:clamp(1.1rem,3vw,2rem);line-height:1.3;overflow-wrap:anywhere}
+.outcomes div:nth-child(2){text-align:center}.outcomes div:last-child{text-align:right}
+#range{height:8px;margin:17px 6px 21px;position:relative;background:linear-gradient(90deg,#ff9f87, #645246 var(--zero),#39695c var(--zero),#93ecc3);border-radius:8px}
+#range:before,#range:after{content:"";position:absolute;top:50%;transform:translate(-50%,-50%);background:white}
+#range:before{left:var(--zero);height:22px;width:2px}
+#range:after{left:var(--median);border:3px solid #182a24;border-radius:50%;width:13px;height:13px}
+#odds{margin-bottom:5px}
+#days,.weekgrid{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
+#days>div,.weekgrid>div{text-align:center;border-radius:8px;padding:10px 0;background:#101c1b}
+#days b,#days small,.weekgrid b,.weekgrid span{display:block}
+#days i{width:50%;display:block;background:#82cfeb;border-radius:4px 4px 0 0}
+#days>div>div{height:46px;display:flex;align-items:end;justify-content:center}
+#days span,.weekgrid span{color:#97d7f0}
+#days .hot b{color:#ffb088}
+.weekgrid{grid-template-columns:repeat(6,1fr);margin-bottom:12px}
+#market-status{font-size:.8rem}#klima h2{margin:0}
+#klima select{max-width:180px}
+details.panel>summary{font-size:1.06rem}
+@media(max-width:850px){#days{grid-template-columns:repeat(7,minmax(0,1fr))}.weekgrid{grid-template-columns:repeat(3,1fr)}#days{font-size:.76rem}#days small{font-size:.68rem}.outcomes small,.outcomes span{font-size:.72rem}.outcomes strong{font-size:1rem}#decision{font-size:.88rem}.switch button{padding:7px 14px}}

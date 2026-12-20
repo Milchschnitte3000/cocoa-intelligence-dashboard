@@ -1,3 +1,110 @@
+function overview(report, row) {
+  const pretty = v => number(+v.toFixed(1));
+  const signed = n => (n > 0 ? "+" : "") + pretty(n);
+  const day = iso => iso.slice(8,10) + "." + iso.slice(5,7) + ".";
+  const horizons = row?.signal?.horizons || {};
+  if (row?.fresh && row.last_settlement && ["30 Tage","90 Tage"].every(key =>
+      ["median","low80","high80","loss10"].every(field => Number.isFinite(row.horizons?.[key]?.[field])))) {
+    $("decision").hidden = false;
+    let horizon = 30;
+    function updateView(n) {
+      horizon = n;
+      for (const v of [30,90]) $("d"+v).setAttribute("aria-pressed", String(v === n));
+      const key = n + " Tage", h = row.horizons[key], s = horizons[key], price = row.last_settlement;
+      const change = 100*(h.median/price-1);
+      const conflicting = s && ((change>0 && s.direction==="fallend") || (change<0 && s.direction==="steigend"));
+      $("verdict").textContent = conflicting ? "Widersprüchliche Signale" :
+        !s ? "Richtung nicht geprüft" : s.test.hits/s.test.n <= .5 ? "Geringe Treffsicherheit" : "Modelle zeigen in dieselbe Richtung";
+      $("reason").textContent = "Bis " + day(h.target) + " liegt der Median " + signed(change) + " % gegenüber " +
+        number(price) + " €." + (s ? " Das Richtungsmodell erwartet " + (s.direction === "steigend" ? "steigende" : "fallende") +
+        " Kurse und lag seit Januar 2026 in " + s.test.hits + " von " + s.test.n + " Fällen richtig." : "");
+      const amount = $("amount").valueAsNumber;
+      const valid = amount > 0 && amount <= 1e8;
+      $("outcomes").replaceChildren();
+      for (const [label, value, cls] of [["Unteres Zehntel",h.low80,"loss"],["Median",h.median,""],["Oberes Zehntel",h.high80,"gain"]]) {
+        const part = element("div");
+        const delta = element("strong", valid ? signed(amount*(value/price-1)) + " €" : "—");
+        delta.className = cls;
+        part.append(element("small", label), delta, element("span", "Kurs " + number(value) + " €"));
+        $("outcomes").append(part);
+      }
+      $("range").style.setProperty("--zero", Math.max(0,Math.min(100,100*(price-h.low80)/(h.high80-h.low80||1)))+"%");
+      $("range").style.setProperty("--median",100*(h.median-h.low80)/(h.high80-h.low80||1)+"%");
+      $("odds").textContent = !valid ? "Bitte einen positiven Betrag bis 100 Mio. € eingeben." :
+        h.loss10 == null ? "Referenzmodell ohne Pfadsimulation" :
+        "In " + number(h.loss10) + " % der Simulationen beträgt der Verlust am Zieltag mindestens 10 % (" +
+        pretty(amount*.1) + " €). Die mittleren 80 % liegen zwischen den äußeren Werten.";
+    }
+    $("d30").onclick=()=>updateView(30);
+    $("d90").onclick=()=>updateView(90);
+    $("amount").oninput=()=>updateView(horizon);
+    updateView(30);
+  }
+  const short = report.outlook?.["14 Tage"]?.sites || {};
+  const long = report.outlook?.["6 Wochen"]?.sites || {};
+  const names = [...new Set([...Object.keys(short), ...Object.keys(long)])];
+  const pick = $("site");
+  pick.replaceChildren(...names.map(name=> {
+    const option = element("option", name + (short[name]?.flags.length ? " ⚠" : ""));
+    option.value = name;
+    return option;
+  }));
+  pick.disabled = !names.length;
+  const lines = names.map(name=>{
+    const v = short[name] || {};
+    return [name,v.past,v.rain,v.et,v.deficit,v.dry,v.hot,v.low,v.heat,v.rh,v.vpd,v.soil,v.root,v.gust,v.light];
+  });
+  table("places",["Standort","14 Tage zuvor mm","Regen mm","ET₀ mm","Regen − ET₀ mm","Trocken <1 mm","Hitze ≥34 °C","Min °C","Max °C","Feuchte %","VPD max kPa","Boden 9–27 cm m³/m³","Boden 27–81 cm m³/m³","Böen km/h","Strahlung MJ/m² pro Tag"],lines);
+  function forecastSite(){
+    const a=short[pick.value], w=long[pick.value];
+    $("days").replaceChildren();
+    $("weeks").replaceChildren();
+    $("alert").textContent = !a ? "Keine aktuelle Tagesvorhersage." :
+      (a.flags.length ? "Ab " + day(a.flags[0][0]) + " · " + a.flags[0][1] : "Keine Warnschwelle erreicht") +
+      " · In 14 Tagen " + pretty(a.rain) + " mm Regen und " + a.hot + " Hitzetage. Wasserbilanz " + signed(a.deficit) + " mm.";
+    if(a){
+      const peak = Math.max(10,...a.daily.map(d=>d[1]));
+      for(const [stamp, rain, heat] of a.daily){
+        const cell=element("div");
+        cell.className=heat>=34 ? "hot":"";
+        const bar=element("i");
+        bar.style.height=Math.max(1,40*rain/peak)+"px";
+        const box=element("div");
+        box.append(bar);
+        cell.append(element("b", Math.round(heat)+"°"),box,element("span",pretty(rain)),element("small",day(stamp)));
+        $("days").append(cell);
+      }
+      $("weeks").append(element("small","Tageshöchstwert in °C · Regen in mm. Orange ab 34 °C."));
+    }
+    if(w){
+      $("weeks").append(element("h3","Wochenabweichung vom Klimamittel"));
+      const cards=element("div");
+      cards.className="weekgrid";
+      for(const [stamp,temp,rain] of w){
+        const tile=element("div");
+        tile.append(element("small","Ab "+day(stamp)),element("b",signed(temp)+" °C"),element("span",signed(rain)+" mm"));
+        cards.append(tile);
+      }
+      $("weeks").append(cards);
+    } else $("weeks").append(element("p","Keine Wochenprognose verfügbar."));
+  }
+  pick.onchange=forecastSite;
+  forecastSite();
+  const cot = report.ocean.CFTC?.observations || [];
+  if(cot.length){
+    const c=cot[0];
+    $("cot").append(element("p",(report.status.CFTC?.includes("Zwischenspeicher") ? "Gespeicherter Stand · " : "") + "Fonds am " + c.as_of + " · " + number(Math.abs(c.value)) +
+      (c.value < 0 ? " Kontrakte netto short" : " Kontrakte netto long") +
+      ". Positionen laut CFTC, keine Futures-Kurse."));
+    for (const [key, s] of Object.entries(horizons)) if (s.cot) {
+      $("cot").append(element("p", key + " · Mit Positionierung " + s.cot.direction + " · " +
+        s.cot.hits + "/" + s.cot.n + " Treffer gegenüber " + s.test.hits + "/" + s.test.n +
+        " ohne Positionen. Nur Vergleich, angenommener Meldeabstand 10 Tage."));
+    }
+    chart("cotChart",cot.slice(0,26).reverse().map(v=>[v.as_of,v.value]),"Kontrakte");
+  } else $("cot").textContent="Keine aktuellen Positionsdaten.";
+}
+
 function insights(row) {
   if (row.signal) {
     const root = $("signals");
@@ -235,9 +342,10 @@ function dashboard(report, history) {
   $("freshness").textContent = "Lauf " + new Intl.DateTimeFormat("de-AT", {
     dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Vienna",
   }).format(new Date(report.timestamp)) + " (Wien)";
-  $("risk").textContent = shown(report.risk);
+  $("risk").textContent = report.risk == null ? "Daten fehlen" : shown(report.risk);
   $("coverage").textContent = number(100 * report.coverage) + " % Datenabdeckung";
   const row = report.contracts["4RUP"];
+  overview(report, row);
   $("count").textContent = shown(report.instrument.count);
   $("price").textContent = row ? shown(row.last_settlement) : "Intern";
   $("nearest").textContent = "Xetra · " + (report.instrument.as_of ?? "Noch kein Handel erfasst");
@@ -295,6 +403,7 @@ function dashboard(report, history) {
     grindings: "Verarbeitung", arrivals: "Hafenanlieferungen", premium: "Physische Prämien",
     pod_count: "Pod Counts", disease: "Krankheiten", climate_outlook: "Klimaausblick"};
   for (const [key, label] of Object.entries(metrics)) {
+    if (!report.metrics[key]?.length) continue;
     const host = element("div");
     $("metrics").append(element("h3", label), host);
     const rows = report.metrics[key] ?? [];
@@ -309,6 +418,7 @@ function dashboard(report, history) {
       chart(plot, values.map(item => [item.as_of, item.value]), row.unit);
     }
   }
+  $("metric-panel").hidden = !$("metrics").children.length;
   table("news", ["Datum", "Titel", "Einordnung"], report.news.map(row =>
     [row.date, sourceLink(row.source, row.title), row.note]));
   if (report.ai) $("ai").append(element("h3", "KI-Analyse"), element("p", report.ai));
