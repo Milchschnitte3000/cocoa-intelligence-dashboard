@@ -20,6 +20,30 @@
       <h2 id="standard-action"></h2><p id="standard-state"></p>
       <small>Modellportfolio · 35 % gleitender Stopp · einmalig 90 % verkaufen bei +60 % Kursgewinn. Discord meldet neue Signale. Keine automatische Order.</small>
     </section>
+    <section id="rally-monitor" class="panel" hidden aria-labelledby="rm-title">
+      <div class="section-head">
+        <div><p class="eyebrow">4RUP · Kursschwellen</p><h2 id="rm-title">Rally-Monitor</h2></div>
+        <span id="rm-price"></span>
+      </div>
+      <p id="rm-summary"></p>
+      <p id="rm-factors"></p>
+      <div id="rm-matrix"></div>
+      <small id="rm-note"></small>
+      <details id="rm-method" hidden><summary>Vergleich ohne Faktoren und Modellspanne</summary>
+        <h3>Basis ohne Zusatzgewicht</h3>
+        <div id="rm-base"></div>
+        <h3>Spanne mit Faktoren</h3>
+        <p>Wir setzen historische Renditen von 4RUP in Euro in zufälliger Reihenfolge zusammen.
+        Die drei Varianten verwenden Abschnitte von 5, 10 und 20 Handelstagen.
+        Die Tabelle oben zeigt ihren Mittelwert, die Tabelle unten die kleinste und größte Schätzung.
+        Diese Spanne ist kein Konfidenzintervall. Hebel und Wechselkurse stecken bereits im Kurs.
+        Jeder aktive Faktor erhöht das Gewicht von Pfaden mit einem frühen Kursplus um 10 % des
+        Basisgewichts. Dafür zählen höchstens die ersten 20 Handelstage innerhalb von 30 Kalendertagen.
+        Fehlende und inaktive Faktoren geben keinen Zuschlag. Die Gewichtung ist eine Annahme,
+        keine statistisch bestätigte Wirkung.</p>
+        <div id="rm-spread"></div>
+      </details>
+    </section>
     <section id="decision" class="panel" hidden>
       <div class="section-head"><div class="switch"><button aria-pressed="false" id="d30">30 Tage</button><button aria-pressed="true" id="d90">90 Tage</button></div>
       <label>Rechenbeispiel <input id="amount" type="number" min="1" max="100000000" value="1000" inputmode="decimal"> €</label></div>

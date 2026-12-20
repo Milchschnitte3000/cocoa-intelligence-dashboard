@@ -554,6 +554,50 @@ function drawTrades(t,risk,day,euro,pct,opt,standard){
   pick.onchange();
 }
 
+function rallyMonitor(row) {
+  const m = row.rally_monitor;
+  $("rally-monitor").hidden = false;
+  if (!m) {
+    $("rm-summary").textContent = "Keine aktuelle Simulation. Erforderlich sind ein aktueller Kurs und mindestens 253 Tageskurse.";
+    return;
+  }
+  const pct = p => p < .01 ? "<0,01" : p >= 99.95 && p < 100 ? ">99,9" :
+    number(+p.toFixed(p < 1 ? 2 : 1));
+  const date = d => d.split("-").reverse().join(".");
+  $("rm-price").textContent = number(m.price) + " € · Xetra am " + date(m.as_of);
+  $("rm-summary").textContent = "Wie oft erreicht der Tageskurs die Marke mindestens einmal? " +
+    (m.price < 150 ? "Bis zur Zielzone ab 150 € fehlen " + number(+(100*(150/m.price-1)).toFixed(1)) + " %." :
+      m.price <= 250 ? "Der Kurs liegt in der Zielzone." : "Der Kurs liegt über der Zielzone.");
+  const heads = ["Ziel", ...m.horizons.map(h => h + " Tage")];
+  const names = {ice:"Lagerabbau", deficit:"Lieferdefizit", short:"Netto-Short", accel:"Kursbeschleunigung"};
+  const active = (m.active ?? []).map(k => names[k]);
+  $("rm-factors").textContent = m.weighted ?
+    "Experimentelles Faktorszenario · " + m.known + "/4 verfügbar · " +
+    (active.length ? active.join(" + ") + " aktiv" : "kein Zuschlag") :
+    "Basis ohne Faktorengewichtung";
+  const rows = m.targets.map((target, i) => [target + " €", ...m.hits[i].map((n,j) => {
+    const p = m.weighted?.[i]?.[j] ?? 100*n/m.paths;
+    const node = element("span", target <= m.price ? "Erreicht" : pct(p) + " %");
+    node.className = "rm-value";
+    node.style.setProperty("--fill", p + "%");
+    node.title = "Ohne Gewichtung: " + pct(100*n/m.paths) + " % · " + number(n) + " von " + number(m.paths) + " Pfaden";
+    return node;
+  })]);
+  table("rm-matrix", heads, rows);
+  $("rm-matrix").querySelectorAll("tbody tr").forEach((tr,i) => {
+    if (m.targets[i] >= 150) tr.classList.add("rm-zone");
+  });
+  $("rm-note").textContent = "Modell vom " + date(m.origin) + " · " + number(m.paths) +
+    " Pfade aus " + number(m.observations) + " Tagesrenditen. Unter 0,01 % umfasst auch null Treffer. " +
+    "Seltene Kurssprünge sind besonders unsicher. Keine Intraday-Kurse.";
+  $("rm-method").hidden = false;
+  table("rm-base", heads, m.targets.map((t,i) => [t + " €", ...m.hits[i].map(n => pct(100*n/m.paths) + " %")]));
+  table("rm-spread", heads, m.targets.map((t,i) => [t + " €", ...m.low[i].map((lo,j) => {
+    const a = pct(lo), b = pct(m.high[i][j]);
+    return (a === b ? a : a + " bis " + b) + " %";
+  })]));
+}
+
 function dashboard(report, history) {
   $("freshness").textContent = "Lauf " + new Intl.DateTimeFormat("de-AT", {
     dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Vienna",
@@ -568,6 +612,7 @@ function dashboard(report, history) {
   $("market-status").textContent = report.status["4RUP · Xetra · EUR"] +
     (row ? " · " + (row.historical_closes || 0) + " historische Schlusskurse, übrige Tage letzter Handel" : " · Kurse und Prognosen sind nur privat verfügbar.");
   if (row) {
+    rallyMonitor(row);
     tradeView(row);
     $("internal").hidden = false;
 

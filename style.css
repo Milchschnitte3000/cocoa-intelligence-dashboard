@@ -86,4 +86,14 @@ summary{cursor:pointer;color:var(--mint);font-weight:600}
 #market-status{font-size:.8rem}#klima h2{margin:0}
 #klima select{max-width:180px}
 details.panel>summary{font-size:1.06rem}
+#rally-monitor h2{margin:0}
+#rm-price{font-variant-numeric:tabular-nums;color:var(--mint);font-weight:650}
+#rm-matrix table{table-layout:fixed;margin:0 0 12px}
+#rm-matrix :is(td,th){text-align:center;padding:6px;white-space:nowrap}
+#rm-matrix :is(td,th):first-child{width:15%;text-align:left;font-weight:700}
+#rm-matrix .rm-zone{background:#f3cb8209}
+#rm-matrix .rm-zone td:first-child{color:var(--yellow);border-left:3px solid var(--yellow);padding-left:12px}
+.rm-value{display:block;padding:7px 0;border-radius:6px;background:linear-gradient(90deg,#347859 var(--fill),#ffffff08 var(--fill));font-weight:600}
+#rm-method{margin-top:14px}
+@media(max-width:600px){#rm-matrix table{font-size:clamp(10px,2.85vw,14px);min-width:288px}#rm-matrix :is(td,th){padding:4px 1px}#rm-matrix .rm-zone td:first-child{padding-left:3px}}
 @media(max-width:850px){#days{grid-template-columns:repeat(7,minmax(0,1fr))}.weekgrid{grid-template-columns:repeat(3,1fr)}#days{font-size:.76rem}#days small{font-size:.68rem}.outcomes small,.outcomes span{font-size:.72rem}.outcomes strong{font-size:1rem}#decision{font-size:.88rem}.switch button{padding:7px 14px}}
