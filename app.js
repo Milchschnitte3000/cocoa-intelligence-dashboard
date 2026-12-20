@@ -128,9 +128,24 @@ function insights(row) {
         tile.append(line);
       }
       tile.append(element("small", "95-%-Intervall der Differenz · " + t.delta95.map(number).join(" bis ") + " Prozentpunkte"));
+      const wx = result.weather;
+      if (wx?.test) {
+        const w = wx.test;
+        const pp = (100 * (w.hits-w.old) / w.n).toFixed(1);
+        tile.append(element("h3", "Zusatztest mit Wetterprognosen"),
+          element("p", w.hits + "/" + w.n + " richtig gegenüber " + w.old + "/" + w.n +
+            " ohne JMA · " + (pp > 0 ? "+" : "") + number(+pp) + " Prozentpunkte"),
+          element("small", "95-%-Intervall · " + w.delta95.map(number).join(" bis ") +
+            " Prozentpunkte. Aktuelle Testvariante: " + (wx.direction || "nicht verfügbar") + "."));
+      } else tile.append(element("small", "Zu wenige vollständige Wetterprognosen für den Vergleich."));
       grid.append(tile);
     }
     root.append(element("p", "Eigenständiges Richtungssignal mit regionaler Verarbeitung. Kein gesicherter Vorteil. Die EUR-Mediane und Intervalle stammen weiter aus v4."));
+    const credit = element("small", "Wettervergleich · " + (row.signal.jma_days || 0) +
+      " Tage mit archivierten Vorhersagen für Ghana und Côte d’Ivoire. Regen und Tageshöchstwerte für die fünf Folgetage, je sieben Tage im Voraus prognostiziert. JMA GSM via ");
+    credit.append(sourceLink("https://open-meteo.com/en/docs/previous-runs-api", "Open-Meteo ↗"),
+      " · ", sourceLink("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0"));
+    root.append(credit);
     const details = element("details");
     details.append(element("summary", "Regionale Daten und Berichtsstände"));
     for (const [name, info] of Object.entries(row.signal.sources)) {

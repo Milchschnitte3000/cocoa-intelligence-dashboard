@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20T00:19:29.687551+00:00",
+  "timestamp": "2026-12-20T00:29:08.069061+00:00",
   "date": "2026-12-20",
   "risk": null,
   "coverage": 0.3,
@@ -165,7 +165,7 @@
     },
     "CFTC": {
       "series": "Managed Money netto · ICE Futures U.S. Cocoa",
-      "source": "https://www.cftc.gov/files/dea/history/fut_disagg_txt_2026.zip",
+      "source": "https://publicreporting.cftc.gov/resource/72hh-3qpy.json",
       "observations": [
         {
           "as_of": "2026-12-16",
@@ -4288,8 +4288,8 @@
     "https://doi.org/10.66778/rm.v09ed01.06",
     "https://mfs.deutsche-boerse.com/DETR-posttrade",
     "https://power.larc.nasa.gov/api/temporal/daily/point",
+    "https://publicreporting.cftc.gov/resource/72hh-3qpy.json",
     "https://seasonal-api.open-meteo.com/v1/seasonal",
-    "https://www.cftc.gov/files/dea/history/fut_disagg_txt_2026.zip",
     "https://www.cpc.ncep.noaa.gov/data/indices/ersst5.nino.mth.91-20.ascii",
     "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for",
     "https://www.cpc.ncep.noaa.gov/products/international/ocean_monitoring/IODMI/ATL3_month.html"
