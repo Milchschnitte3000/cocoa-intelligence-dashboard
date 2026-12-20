@@ -80,7 +80,7 @@ function overview(report, row) {
   if (row?.fresh && row.last_settlement && ["30 Tage","90 Tage"].every(key =>
       ["median","low80","high80","loss10"].every(field => Number.isFinite(row.horizons?.[key]?.[field])))) {
     $("decision").hidden = false;
-    let horizon = 30;
+    let horizon = 90;
     function updateView(n) {
       horizon = n;
       for (const v of [30,90]) $("d"+v).setAttribute("aria-pressed", String(v === n));
@@ -114,7 +114,7 @@ function overview(report, row) {
     $("d30").onclick=()=>updateView(30);
     $("d90").onclick=()=>updateView(90);
     $("amount").oninput=()=>updateView(horizon);
-    updateView(30);
+    updateView(90);
   }
   const short = report.outlook?.["14 Tage"]?.sites || {};
   const long = report.outlook?.["6 Wochen"]?.sites || {};
@@ -434,6 +434,18 @@ function tradeView(row) {
   const euro = v => v.toLocaleString("de-AT",{style:"currency",currency:"EUR"});
   const pct = v => (v>0?"+":"")+number(v)+" %";
   const day = d => d ? d.split("-").reverse().join(".") : "—";
+  const live=row.strategy;
+  $("standard90").hidden=false;
+  $("standard-action").textContent=live ? ({
+    Kauf:"Kaufsignal", Verkauf:"Verkaufssignal · gesamte Restposition", Stopp:"Stopp ausgelöst · Restposition verkaufen",
+    Teilverkauf:"Teilverkauf · 90 % der Position"
+  }[live.action] || (live.blocked?"Nach Stopp abwarten":live.invested?
+    (live.trimmed?"Restposition halten":"Position halten"):"Auf Kaufsignal warten")) : "Signal derzeit nicht verfügbar";
+  $("standard-state").textContent=live ? "Kurs vom "+day(live.as_of)+" · "+number(live.price)+" €. "+
+    (live.blocked?"Vor einem neuen Einstieg muss die Richtung erst negativ und dann wieder positiv werden. ":"")+
+    (live.stop!=null?"Stopp bei "+number(live.stop)+" €. ":"")+
+    (live.target!=null?"Teilverkauf ab "+number(live.target)+" €. ":"")+
+    "Letzte Richtungsprüfung am "+day(live.model_day)+"." : "Aktuelle Kurs- oder Modelldaten fehlen.";
   if (rally?.length===4) {
     $("rally").hidden=false;
     const [now,then]=rally;
@@ -455,13 +467,14 @@ function tradeView(row) {
   $("trading").hidden=false;
   const mode=$("trade-mode");
   $("mode-label").hidden=!t.risk;
-  if (!t.optimization) mode.value=t.risk?"risk":"basic";
-  mode.onchange=()=>drawTrades(t,mode.value==="risk" && !!t.risk,day,euro,pct,mode.value==="opt" && t.optimization);
+  if (!t.standard) mode.value=t.risk?"risk":"basic";
+  mode.onchange=()=>drawTrades(t,mode.value==="risk" && !!t.risk,day,euro,pct,mode.value==="opt" && t.optimization,mode.value==="standard" && t.standard);
   mode.onchange();
 }
 
-function drawTrades(t,risk,day,euro,pct,opt){
-  const variants=opt ? {"90 Tage ohne Schutz":t.variants["90 Tage"],"Bisher · 25 / 50 / 50":t.risk["Stopp + Teilverkauf"],...opt.variants}
+function drawTrades(t,risk,day,euro,pct,opt,standard){
+  const variants=standard ? {"Standard · 90 Tage":standard,"90 Tage ohne Schutz":t.variants["90 Tage"],"Buy and Hold":t.variants["Buy and Hold"]}
+    : opt ? {"90 Tage ohne Schutz":t.variants["90 Tage"],"Bisher · 25 / 50 / 50":t.risk["Stopp + Teilverkauf"],...opt.variants}
     : risk ? {"90 Tage ohne Schutz":t.variants["90 Tage"],...t.risk} : t.variants;
   $("optimize").hidden=!opt;
   if(opt){
@@ -529,7 +542,7 @@ function drawTrades(t,risk,day,euro,pct,opt){
     rows.map(([name,r])=>[name,...[r.sensitivity[0],r.net,r.sensitivity[1],...starts.map(d=>r.starts[d])].map(pct)]));
   const pick=$("strategy");
   pick.replaceChildren(...rows.map(([name])=>element("option",name)));
-  pick.value=best[0];
+  pick.value=standard ? rows[0][0] : best[0];
   pick.onchange=()=>{
     const r=variants[pick.value];
     $("trade-risk").textContent="Investiert an "+number(r.exposure)+" % der Handelstage."+
