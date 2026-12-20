@@ -43,6 +43,35 @@ function cropView(signal, key) {
   $("crop-detail").append(element("p","Die Zeiträume überschneiden sich. Enthält das Intervall null, kann der Unterschied Zufall sein. Die Wettervariante läuft zum Vergleich und verändert den angezeigten Kurs nicht."));
 }
 
+function trackRecord(signal, key) {
+  const methods = signal?.benchmark, base = methods?.Nachfrage;
+  $("track").hidden = !base;
+  if (!base) return;
+  const pct = (h,n) => n ? number(+(100*h/n).toFixed(1))+" %" : "—";
+  const score = ([h,n]) => h+"/"+n;
+  const fixed = methods["Immer fallend"].hits >= methods["Immer steigend"].hits ? "Immer fallend" : "Immer steigend";
+  const diff = base.hits - methods[fixed].hits;
+  $("track-line").textContent=key+" · Seit März 2024 traf das Richtungsmodell in "+base.hits+" von "+
+    base.n+" Fällen die Richtung ("+pct(base.hits,base.n)+"). Das sind "+
+    (diff ? Math.abs(diff)+" Treffer "+(diff>0?"mehr als":"weniger als") : "genauso viele Treffer wie")+
+    " bei „"+fixed+"“.";
+  const entries = Object.entries(methods);
+  const years = Object.keys(base.years);
+  const label = name => name==="Nachfrage" ? "Bisheriges Modell" : name;
+  $("track-note").textContent="Alle Methoden wurden an denselben Starttagen vom "+base.first.split("-").reverse().join(".")+
+    " bis "+base.last.split("-").reverse().join(".")+" verglichen. Die Testvarianten ändern die Hauptprognose nicht.";
+  table("methods", ["Methode","Treffer","Quote","Aktuelle Richtung"], entries.map(([name,v])=>
+    [label(name),score([v.hits,v.n]),pct(v.hits,v.n),name.startsWith("Immer ") ? "—" : v.direction]));
+  table("splits", ["Methode",...years,"Bei Anstieg","Bei Rückgang","Ohne Überlappung"],
+    entries.map(([name,v])=>[label(name),...years.map(y=>score(v.years[y])),
+      score(v.by_direction.up),score(v.by_direction.down),score(v.independent)]));
+  const f=signal.selective;
+  $("filtered").textContent=f ? "Nur deutlichere Signale · "+score(f.selected)+" Treffer ("+
+    pct(...f.selected)+"). Der Filter lässt "+f.skipped[1]+" Fälle aus. In den ausgewählten Fällen fiel der Kurs "+
+    f.down[1]+" Mal. Das ist eine kleinere Stichprobe. Aktuell gibt der Filter "+
+    (f.direction ? "„"+f.direction+"“ aus." : "keine Richtung an.") : "";
+}
+
 function overview(report, row) {
   const pretty = v => number(+v.toFixed(1));
   const signed = n => (n > 0 ? "+" : "") + pretty(n);
@@ -59,6 +88,7 @@ function overview(report, row) {
       const change = 100*(h.median/price-1);
       const conflicting = s && ((change>0 && s.direction==="fallend") || (change<0 && s.direction==="steigend"));
       cropView(row.signal, key);
+      trackRecord(s, key);
       $("verdict").textContent = conflicting ? "Keine klare Kursrichtung" :
         !s ? "Richtung nicht geprüft" : s.test.hits/s.test.n <= .5 ? "Geringe Treffsicherheit" : "Modelle zeigen in dieselbe Richtung";
       $("reason").textContent = "Letzter Kurs " + number(price) + " €. Die Mitte der Simulationen liegt am " + day(h.target) +

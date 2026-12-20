@@ -23,6 +23,19 @@
         <div id="odds"></div>
       </div>
       <small>Der Punkt zeigt die Mitte von 5.000 simulierten Verläufen, der Strich den Einstieg. Je 10 % enden unter dem linken oder über dem rechten Wert. Ohne Orderkosten. Der Hebel wird täglich neu eingestellt.</small>
+      <div id="track" hidden>
+        <p id="track-line" aria-live="polite"></p>
+        <details><summary>Welche Methode lag seit März 2024 häufiger richtig?</summary>
+          <p id="track-note"></p><div id="methods"></div>
+          <p>Der einfache Trend setzt die Bewegung der letzten 20 Handelstage fort. „Immer fallend“ und „Immer steigend“ zeigen, wie häufig der Kurs ohnehin in diese Richtung lief.</p>
+          <p>Die lange Historie nutzt alle abgeschlossenen Fälle. „Gleichgewicht“ ergänzt Kursdaten und gewichtet Anstiege und Rückgänge im Training gleich. Der Mix mittelt die vier Modelle.</p>
+          <p id="filtered"></p>
+          <details><summary>Einzeljahre, steigende und fallende Kurse</summary>
+            <p>Treffer je Anzahl der Fälle. Die letzte Spalte zählt nur Zeiträume, die sich nicht überschneiden. Deshalb bleiben dort wenige Vergleiche übrig.</p>
+            <div id="splits"></div>
+          </details>
+        </details>
+      </div>
     </section>
     <section class="panel" id="crop" hidden>
       <p class="eyebrow">Ghana und Côte d’Ivoire · Rückblick</p>
