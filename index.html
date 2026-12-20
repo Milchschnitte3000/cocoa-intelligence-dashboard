@@ -40,7 +40,14 @@
     <section class="panel" id="trading" hidden>
       <p class="eyebrow">4RUP · Historische Simulation</p>
       <h2>Was wäre aus 10.000 € geworden?</h2>
+      <label id="mode-label">Vergleich <select id="trade-mode"><option value="risk">90 Tage mit Schutzregeln</option><option value="basic">Grundstrategien</option></select></label>
       <p id="trade-summary"></p>
+      <details id="risk-rules"><summary>Wie funktionieren die drei Regeln?</summary>
+        <p><b>Gleitender Stopp</b> · Liegt der Tageskurs mindestens 25 % unter dem höchsten Tageskurs seit Kauf, wird der Rest verkauft. Ein neuer Einstieg erfordert erst ein negatives und dann ein positives Signal.</p>
+        <p><b>Staffelkauf</b> · Das Geld wird auf drei Käufe verteilt, jeweils fünf Handelstage auseinander. Gekauft wird nur bei weiter positivem Signal.</p>
+        <p><b>Teilverkauf</b> · Ab 50 % Kursplus gegenüber dem durchschnittlichen Kaufpreis wird einmal die Hälfte der Anteile abgerundet verkauft. Weitere Teilkäufe entfallen.</p>
+        <p>Die Ausführung erfolgt zum nächsten verfügbaren Tageskurs. Ein Stopp garantiert deshalb keine Verlustgrenze. Ein negatives Signal beendet die Position vollständig. Die Simulation löst keine echten Aufträge aus.</p>
+      </details>
       <div id="equity"></div><div id="trade-table"></div>
       <p>Der größte Rückgang misst den Verlust vom bisherigen Depothoch bis zum folgenden Tief auf Tagesbasis. Ein Plus am Ende kann also mit hohen zwischenzeitlichen Verlusten einhergehen.</p>
       <details><summary>Käufe, Verkäufe und größter Verlust</summary>
@@ -50,7 +57,7 @@
       <details><summary>Was ändern Kosten und Einstiegsdatum?</summary>
         <p>Rendite bis zum Testende bei unterschiedlichen Kosten pro Kauf und Verkauf. Die letzten Spalten zeigen spätere Einstiege mit jeweils 0,2 % Kosten.</p>
         <div id="sensitivity"></div>
-        <p>Alle fünf Handelstage prüft das Modell, ob es einen Anstieg erwartet. Dann kauft es ganze Anteile mit dem verfügbaren Geld. Wechselt die Einschätzung, verkauft es alle Anteile. „Beide steigen“ verlangt zwei positive Signale. Ohne neues Signal bleibt der Bestand gleich. Die 30 und 90 Tage sind Prognosezeiträume, keine Mindesthaltedauer.</p>
+        <p>Alle fünf Handelstage prüft das Grundmodell, ob es einen Anstieg erwartet. Dann kauft es ganze Anteile mit dem verfügbaren Geld. Wechselt die Einschätzung, verkauft es alle Anteile. „Beide steigen“ verlangt zwei positive Signale. Die 30 und 90 Tage sind Prognosezeiträume, keine Mindesthaltedauer. Die Schutzregeln prüfen die Kurse täglich.</p>
         <p>Zum Start gilt das letzte frühere Signal. Danach gilt frühestens der nächste verfügbare Xetra-Tageskurs. Am Ende wird für den Vergleich verkauft. Die Kostenpauschale enthält Gebühren und einen angenommenen Preisnachteil. Keine Steuern, Zinsen oder zusätzlichen Hebel. Historische Daten können nachträglich korrigiert worden sein. Das Ergebnis ist keine Renditeprognose.</p>
       </details>
     </section>

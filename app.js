@@ -453,11 +453,21 @@ function tradeView(row) {
   }
   if (!t) return;
   $("trading").hidden=false;
-  const rows=Object.entries(t.variants), best=rows.reduce((a,b)=>a[1].end>b[1].end?a:b);
+  const mode=$("trade-mode");
+  $("mode-label").hidden=!t.risk;
+  mode.onchange=()=>drawTrades(t,mode.value==="risk" && !!t.risk,day,euro,pct);
+  mode.onchange();
+}
+
+function drawTrades(t,risk,day,euro,pct){
+  const variants=risk ? {"90 Tage ohne Schutz":t.variants["90 Tage"],...t.risk} : t.variants;
+  const rows=Object.entries(variants), best=rows.reduce((a,b)=>a[1].end>b[1].end?a:b);
+  const safest=rows.reduce((a,b)=>a[1].drawdown>b[1].drawdown?a:b);
+  $("risk-rules").hidden=!risk;
   $("trade-summary").textContent=day(t.start)+" bis "+day(t.end)+" · "+number(t.fee)+
     " % Kosten pro Kauf und Verkauf. Den höchsten Endwert erreichte „"+best[0]+"“ mit "+euro(best[1].end)+
-    ". Der größte Rückgang dieser Strategie betrug "+pct(best[1].drawdown)+".";
-  const colors=["#8dcffa","#94ebba","#f5c070","#ef96bf"];
+    ". Den kleinsten Rückgang hatte „"+safest[0]+"“ mit "+pct(safest[1].drawdown)+".";
+  const colors=["#8dcffa","#94ebba","#f5c070","#ef96bf","#d3b1ff","#ed997c","#72dae3","#dfed8a"];
   const ns="http://www.w3.org/2000/svg";
   function svg(tag, attrs) {
     const node=document.createElementNS(ns,tag);
@@ -488,7 +498,9 @@ function tradeView(row) {
     plot.append(path);
     const toggle=element("button",name);
     toggle.style.color=colors[i];
-    toggle.setAttribute("aria-pressed","true");
+    const visible=!risk || i===0 || i===1 || name===best[0] || name===safest[0];
+    toggle.setAttribute("aria-pressed",String(visible));
+    path.style.display=visible?"":"none";
     toggle.onclick=()=>{
       const on=toggle.getAttribute("aria-pressed")==="true";
       toggle.setAttribute("aria-pressed",String(!on));
@@ -498,7 +510,7 @@ function tradeView(row) {
   });
   $("equity").replaceChildren(legend,plot);
   table("trade-table",["Strategie","Endwert","Rendite","Größter Rückgang","Kosten","Käufe"],
-    rows.map(([name,r])=>[name,euro(r.end),pct(r.net),pct(r.drawdown),euro(r.fees),r.trades.length/2]));
+    rows.map(([name,r])=>[name,euro(r.end),pct(r.net),pct(r.drawdown),euro(r.fees),r.trades.filter(x=>x[2]==="Kauf").length]));
   const starts=Object.keys(rows[0][1].starts);
   table("sensitivity",["Strategie","Ohne Kosten","0,2 %","0,5 %",...starts.map(day)],
     rows.map(([name,r])=>[name,...[r.sensitivity[0],r.net,r.sensitivity[1],...starts.map(d=>r.starts[d])].map(pct)]));
@@ -506,10 +518,10 @@ function tradeView(row) {
   pick.replaceChildren(...rows.map(([name])=>element("option",name)));
   pick.value=best[0];
   pick.onchange=()=>{
-    const r=t.variants[pick.value];
+    const r=variants[pick.value];
     $("trade-risk").textContent="Investiert an "+number(r.exposure)+" % der Handelstage."+
       (r.trough ? " Größter Rückgang vom "+day(r.peak)+" bis "+day(r.trough)+" um "+euro(-r.drop)+"." : "")+
-      (r.worst!=null ? " Schwächster abgeschlossener Kauf bis Verkauf inklusive Kosten "+pct(r.worst)+"." : "");
+      (r.worst!=null ? " Schwächster einzelner Verkauf gegenüber dem mittleren Einstand inklusive Kosten "+pct(r.worst)+"." : "");
     table("orders",["Signal","Ausführung","Aktion","Stück","Kurs €","Kosten","Ergebnis"],
       r.trades.map(([s,d,a,n,p,c,g])=>[day(s),day(d),a,n,p,euro(c),g==null?"—":euro(g)]),"Keine Käufe.");
   };
