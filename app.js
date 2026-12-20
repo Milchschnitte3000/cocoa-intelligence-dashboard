@@ -429,6 +429,93 @@ function forecasts(result) {
     [label, row.target, row.median, row.low80 == null ? row.status : number(row.low80) + " bis " + number(row.high80)]);
 }
 
+function tradeView(row) {
+  const {trading:t, rally} = row.signal || {};
+  const euro = v => v.toLocaleString("de-AT",{style:"currency",currency:"EUR"});
+  const pct = v => (v>0?"+":"")+number(v)+" %";
+  const day = d => d ? d.split("-").reverse().join(".") : "—";
+  if (rally?.length===4) {
+    $("rally").hidden=false;
+    const [now,then]=rally;
+    $("rally-summary").textContent="Über 60 Handelstage steht 4RUP bei "+pct(now.changes[1])+
+      " gegenüber "+pct(then.changes[1])+" im Dezember 2023. "+
+      (now.gap===0 ? "Der Kurs liegt auf dem Jahreshoch." : "Zum höchsten Kurs der letzten 252 Handelstage beträgt der Abstand "+pct(now.gap)+".");
+    table("rally-table",["Stichtag","Kurs","20 Tage","60 Tage","120 Tage","252 Tage"],
+      rally.map(r=>[day(r.day),number(r.price)+" €",...r.changes.map(pct)]));
+    if(row.balance?.volumes?.[1]>0 && row.balance.volumes[2]>0){
+      const b=row.balance, ratio=100*b.volumes[2]/b.volumes[1];
+      $("rally-stocks").append("Lagerpuffer · Für ",sourceLink(b.source,b.season),
+        " entsprachen die weltweiten Endbestände rund "+number(+ratio.toFixed(1))+
+        " % der Jahresverarbeitung. Der ",
+        sourceLink("https://www.icco.org/wp-content/uploads/Supply-Demand_QBCS-L-No.-4.pdf","ICCO-Bericht vom November 2024"),
+        " schätzte für 2023/24 rund 27 %. Größere Vorräte können Ernteausfälle abfedern. Die Zahlen beschreiben vergangene Erntejahre.");
+    }
+  }
+  if (!t) return;
+  $("trading").hidden=false;
+  const rows=Object.entries(t.variants), best=rows.reduce((a,b)=>a[1].end>b[1].end?a:b);
+  $("trade-summary").textContent=day(t.start)+" bis "+day(t.end)+" · "+number(t.fee)+
+    " % Kosten pro Kauf und Verkauf. Den höchsten Endwert erreichte „"+best[0]+"“ mit "+euro(best[1].end)+
+    ". Der größte Rückgang dieser Strategie betrug "+pct(best[1].drawdown)+".";
+  const colors=["#8dcffa","#94ebba","#f5c070","#ef96bf"];
+  const ns="http://www.w3.org/2000/svg";
+  function svg(tag, attrs) {
+    const node=document.createElementNS(ns,tag);
+    for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+    return node;
+  }
+  const max=Math.ceil(Math.max(...rows.flatMap(([,r])=>r.curve.map(p=>p[1])))/20000)*20000;
+  const plot=svg("svg",{viewBox:"0 0 760 244",role:"img","aria-label":"Depotverläufe in Euro. Die Tabelle darunter zeigt die Ergebnisse."});
+  const start=Date.parse(t.start), span=Date.parse(t.end)-start;
+  const x=d=>66+680*(Date.parse(d)-start)/span, y=v=>215-200*v/max;
+  function label(x,y,text,anchor) {
+    const el=svg("text",{x,y,"text-anchor":anchor,fill:"#c3d5cd","font-size":13});
+    el.textContent=text; plot.append(el);
+  }
+  for(const v of [0,max/2,max,t.capital]){
+    plot.append(svg("line",{x1:66,x2:746,y1:y(v),y2:y(v),stroke:v===t.capital?"#adb9b3":"#3f5055","stroke-dasharray":"4 4"}));
+    label(60,y(v)+4,number(v),"end");
+  }
+  label(66,237,day(t.start),"start");label(746,237,day(t.end),"end");
+  for(let year=+t.start.slice(0,4)+1;year<=+t.end.slice(0,4);year++){
+    const pos=x(year+"-01-01");
+    if(pos>160 && pos<650) label(pos,237,year,"middle");
+  }
+  const legend=element("div");
+  rows.forEach(([name,r],i)=>{
+    const path=svg("polyline",{points:r.curve.map(([d,v])=>x(d)+","+y(v)).join(" "),
+      stroke:colors[i],fill:"none","stroke-width":2,"stroke-linejoin":"round"});
+    plot.append(path);
+    const toggle=element("button",name);
+    toggle.style.color=colors[i];
+    toggle.setAttribute("aria-pressed","true");
+    toggle.onclick=()=>{
+      const on=toggle.getAttribute("aria-pressed")==="true";
+      toggle.setAttribute("aria-pressed",String(!on));
+      path.style.display=on?"none":"";
+    };
+    legend.append(toggle);
+  });
+  $("equity").replaceChildren(legend,plot);
+  table("trade-table",["Strategie","Endwert","Rendite","Größter Rückgang","Kosten","Käufe"],
+    rows.map(([name,r])=>[name,euro(r.end),pct(r.net),pct(r.drawdown),euro(r.fees),r.trades.length/2]));
+  const starts=Object.keys(rows[0][1].starts);
+  table("sensitivity",["Strategie","Ohne Kosten","0,2 %","0,5 %",...starts.map(day)],
+    rows.map(([name,r])=>[name,...[r.sensitivity[0],r.net,r.sensitivity[1],...starts.map(d=>r.starts[d])].map(pct)]));
+  const pick=$("strategy");
+  pick.replaceChildren(...rows.map(([name])=>element("option",name)));
+  pick.value=best[0];
+  pick.onchange=()=>{
+    const r=t.variants[pick.value];
+    $("trade-risk").textContent="Investiert an "+number(r.exposure)+" % der Handelstage."+
+      (r.trough ? " Größter Rückgang vom "+day(r.peak)+" bis "+day(r.trough)+" um "+euro(-r.drop)+"." : "")+
+      (r.worst!=null ? " Schwächster abgeschlossener Kauf bis Verkauf inklusive Kosten "+pct(r.worst)+"." : "");
+    table("orders",["Signal","Ausführung","Aktion","Stück","Kurs €","Kosten","Ergebnis"],
+      r.trades.map(([s,d,a,n,p,c,g])=>[day(s),day(d),a,n,p,euro(c),g==null?"—":euro(g)]),"Keine Käufe.");
+  };
+  pick.onchange();
+}
+
 function dashboard(report, history) {
   $("freshness").textContent = "Lauf " + new Intl.DateTimeFormat("de-AT", {
     dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Vienna",
@@ -443,6 +530,7 @@ function dashboard(report, history) {
   $("market-status").textContent = report.status["4RUP · Xetra · EUR"] +
     (row ? " · " + (row.historical_closes || 0) + " historische Schlusskurse, übrige Tage letzter Handel" : " · Kurse und Prognosen sind nur privat verfügbar.");
   if (row) {
+    tradeView(row);
     $("internal").hidden = false;
 
     $("direction").textContent = row.direction ?? row.status;
