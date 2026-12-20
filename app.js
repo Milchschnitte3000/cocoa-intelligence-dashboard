@@ -1,3 +1,48 @@
+function cropView(signal, key) {
+  const data = signal?.stages;
+  if (!data || !Object.keys(data).length) return;
+  $("crop").hidden = false;
+  const stages = $("stages");
+  stages.replaceChildren();
+  const fmt = v => number(+v.toFixed(1));
+  const date = d => d.slice(8,10)+"."+d.slice(5,7)+".";
+  const fields = [
+    ["flower","Blüte","Tageshöchstwert"," °C","wärmer","kühler","Große Hitze kann dazu führen, dass weniger Blüten Früchte bilden."],
+    ["pod","Schoten wachsen","Bodenfeuchte an den Wurzeln"," %","feuchter","trockener","Bei Wassermangel können sich die Schoten schlechter entwickeln."],
+    ["harvest","Ernte und Trocknung","Regentage ab 1 mm","","mehr Regentage","weniger Regentage","Häufiger Regen erschwert das Trocknen der Bohnen."]
+  ];
+  fields.forEach(([id,title,label,unit,more,less,why], i) => {
+    const v=data[id], card=element("section");
+    card.append(element("small", (i+1)+" · "+title));
+    if (v) {
+      const size=id==="flower" ? number(+Math.abs(v.delta).toFixed(2)) : fmt(Math.abs(v.delta));
+      const amount=id==="pod" ? " Prozentpunkte" : unit;
+      const words=Math.abs(v.delta)<.05 ? "Wie im Mittel" : id==="harvest" ?
+        size+" Regentage "+(v.delta>0?"mehr":"weniger") : size+amount+" "+(v.delta>0 ? more : less);
+      card.append(element("strong", words), element("small", date(v.start)+" – "+date(v.end)),
+        element("p",why), element("small",label+" · "+number(v.value)+unit+" statt "+number(v.normal)+unit+" im Mittel"));
+    } else card.append(element("p","Zu wenige Wetterdaten"));
+    stages.append(card);
+  });
+  const model=signal.horizons[key]?.crop, t=model?.test, all=model?.total;
+  $("crop-detail").replaceChildren();
+  if (!t || !all) {
+    $("crop-result").textContent="Für diesen Zeitraum fehlen vergleichbare Prognosen.";
+    return;
+  }
+  const diff = (a,b) => a===b ? "gleich viele Treffer" : Math.abs(a-b)+" Treffer "+(a>b?"mehr":"weniger");
+  const clear=t.delta95[0]>0 && all.delta95[0]>0;
+  $("crop-result").textContent=key+" · "+(clear ? "Hinweise auf bessere Treffer." : "Kein verlässlicher Vorteil für die Kursprognose.")+
+    " Seit Januar 2026 gab es mit den drei Wetterwerten "+diff(t.hits,t.old)+
+    ", im gesamten Test seit "+all.first.slice(0,4)+" "+diff(all.hits,all.old)+".";
+  for (const [label,s] of [["Ab 2026",t],["Gesamter Test",all]]) {
+    $("crop-detail").append(element("p",label+" · Mit den drei Wetterwerten lagen "+s.hits+" von "+s.n+
+      " Prognosen richtig, ohne sie "+s.old+" von "+s.n+". 95-%-Intervall für den Unterschied: "+
+      s.delta95.map(number).join(" bis ")+" Prozentpunkte."));
+  }
+  $("crop-detail").append(element("p","Die Zeiträume überschneiden sich. Enthält das Intervall null, kann der Unterschied Zufall sein. Die Wettervariante läuft zum Vergleich und verändert den angezeigten Kurs nicht."));
+}
+
 function overview(report, row) {
   const pretty = v => number(+v.toFixed(1));
   const signed = n => (n > 0 ? "+" : "") + pretty(n);
@@ -13,15 +58,16 @@ function overview(report, row) {
       const key = n + " Tage", h = row.horizons[key], s = horizons[key], price = row.last_settlement;
       const change = 100*(h.median/price-1);
       const conflicting = s && ((change>0 && s.direction==="fallend") || (change<0 && s.direction==="steigend"));
-      $("verdict").textContent = conflicting ? "Widersprüchliche Signale" :
+      cropView(row.signal, key);
+      $("verdict").textContent = conflicting ? "Keine klare Kursrichtung" :
         !s ? "Richtung nicht geprüft" : s.test.hits/s.test.n <= .5 ? "Geringe Treffsicherheit" : "Modelle zeigen in dieselbe Richtung";
-      $("reason").textContent = "Bis " + day(h.target) + " liegt der Median " + signed(change) + " % gegenüber " +
-        number(price) + " €." + (s ? " Das Richtungsmodell erwartet " + (s.direction === "steigend" ? "steigende" : "fallende") +
+      $("reason").textContent = "Letzter Kurs " + number(price) + " €. Die Mitte der Simulationen liegt am " + day(h.target) +
+        " bei " + number(h.median) + " € (" + signed(change) + " %)." + (s ? " Das zweite Modell erwartet " + (s.direction === "steigend" ? "steigende" : "fallende") +
         " Kurse und lag seit Januar 2026 in " + s.test.hits + " von " + s.test.n + " Fällen richtig." : "");
       const amount = $("amount").valueAsNumber;
       const valid = amount > 0 && amount <= 1e8;
       $("outcomes").replaceChildren();
-      for (const [label, value, cls] of [["Unteres Zehntel",h.low80,"loss"],["Median",h.median,""],["Oberes Zehntel",h.high80,"gain"]]) {
+      for (const [label, value, cls] of [["Ungünstig",h.low80,"loss"],["Mitte",h.median,""],["Günstig",h.high80,"gain"]]) {
         const part = element("div");
         const delta = element("strong", valid ? signed(amount*(value/price-1)) + " €" : "—");
         delta.className = cls;
@@ -33,7 +79,7 @@ function overview(report, row) {
       $("odds").textContent = !valid ? "Bitte einen positiven Betrag bis 100 Mio. € eingeben." :
         h.loss10 == null ? "Referenzmodell ohne Pfadsimulation" :
         "In " + number(h.loss10) + " % der Simulationen beträgt der Verlust am Zieltag mindestens 10 % (" +
-        pretty(amount*.1) + " €). Die mittleren 80 % liegen zwischen den äußeren Werten.";
+        pretty(amount*.1) + " €).";
     }
     $("d30").onclick=()=>updateView(30);
     $("d90").onclick=()=>updateView(90);

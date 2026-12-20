@@ -61,6 +61,15 @@ summary{cursor:pointer;color:var(--mint);font-weight:600}
 #range:before{left:var(--zero);height:22px;width:2px}
 #range:after{left:var(--median);border:3px solid #182a24;border-radius:50%;width:13px;height:13px}
 #odds{margin-bottom:5px}
+#crop h2{margin-top:5px}
+#stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#stages section{padding:16px;background:#101b1e;border-radius:9px;border-top:3px solid var(--yellow)}
+#stages section:nth-child(2){border-color:var(--mint)}
+#stages section:last-child{border-color:#82cfeb}
+#stages strong{display:block;font-size:clamp(1rem,1.5vw,1.35rem);margin-top:5px}
+#stages p{color:var(--text);margin:10px 0}
+#crop-result{margin:16px 0 8px;max-width:90ch}
+@media(max-width:850px){#stages{grid-template-columns:1fr}#stages section{padding:12px}}
 #days,.weekgrid{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
 #days>div,.weekgrid>div{text-align:center;border-radius:8px;padding:10px 0;background:#101c1b}
 #days b,#days small,.weekgrid b,.weekgrid span{display:block}
