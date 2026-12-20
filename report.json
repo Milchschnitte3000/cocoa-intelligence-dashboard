@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20T00:16:12.875843+00:00",
+  "timestamp": "2026-12-20T00:19:29.687551+00:00",
   "date": "2026-12-20",
   "risk": null,
   "coverage": 0.3,
@@ -162,6 +162,1872 @@
       "unit": "°C",
       "source": "https://www.cpc.ncep.noaa.gov/products/international/ocean_monitoring/IODMI/ATL3_month.html",
       "stale": false
+    },
+    "CFTC": {
+      "series": "Managed Money netto · ICE Futures U.S. Cocoa",
+      "source": "https://www.cftc.gov/files/dea/history/fut_disagg_txt_2026.zip",
+      "observations": [
+        {
+          "as_of": "2026-12-16",
+          "value": -18531.0,
+          "unit": "Kontrakte",
+          "net_pct": -10.933
+        },
+        {
+          "as_of": "2026-12-14",
+          "value": -15980.0,
+          "unit": "Kontrakte",
+          "net_pct": -9.597
+        },
+        {
+          "as_of": "2026-12-08",
+          "value": -15365.0,
+          "unit": "Kontrakte",
+          "net_pct": -9.613
+        },
+        {
+          "as_of": "2026-12-01",
+          "value": -16431.0,
+          "unit": "Kontrakte",
+          "net_pct": -10.206
+        },
+        {
+          "as_of": "2026-11-24",
+          "value": -15974.0,
+          "unit": "Kontrakte",
+          "net_pct": -9.889
+        },
+        {
+          "as_of": "2026-11-17",
+          "value": -19213.0,
+          "unit": "Kontrakte",
+          "net_pct": -11.3
+        },
+        {
+          "as_of": "2026-11-10",
+          "value": -18845.0,
+          "unit": "Kontrakte",
+          "net_pct": -10.339
+        },
+        {
+          "as_of": "2026-11-03",
+          "value": -12253.0,
+          "unit": "Kontrakte",
+          "net_pct": -6.812
+        },
+        {
+          "as_of": "2026-10-27",
+          "value": -10940.0,
+          "unit": "Kontrakte",
+          "net_pct": -6.002
+        },
+        {
+          "as_of": "2026-10-20",
+          "value": -8821.0,
+          "unit": "Kontrakte",
+          "net_pct": -4.952
+        },
+        {
+          "as_of": "2026-10-13",
+          "value": -11921.0,
+          "unit": "Kontrakte",
+          "net_pct": -6.633
+        },
+        {
+          "as_of": "2026-10-06",
+          "value": -11052.0,
+          "unit": "Kontrakte",
+          "net_pct": -6.148
+        },
+        {
+          "as_of": "2026-09-29",
+          "value": -16022.0,
+          "unit": "Kontrakte",
+          "net_pct": -8.713
+        },
+        {
+          "as_of": "2026-09-22",
+          "value": -16406.0,
+          "unit": "Kontrakte",
+          "net_pct": -9.167
+        },
+        {
+          "as_of": "2026-09-15",
+          "value": -9539.0,
+          "unit": "Kontrakte",
+          "net_pct": -5.221
+        },
+        {
+          "as_of": "2026-09-08",
+          "value": -8757.0,
+          "unit": "Kontrakte",
+          "net_pct": -4.917
+        },
+        {
+          "as_of": "2026-09-01",
+          "value": -4750.0,
+          "unit": "Kontrakte",
+          "net_pct": -2.664
+        },
+        {
+          "as_of": "2026-08-25",
+          "value": -10458.0,
+          "unit": "Kontrakte",
+          "net_pct": -6.05
+        },
+        {
+          "as_of": "2026-08-18",
+          "value": -9371.0,
+          "unit": "Kontrakte",
+          "net_pct": -5.344
+        },
+        {
+          "as_of": "2026-08-11",
+          "value": -6667.0,
+          "unit": "Kontrakte",
+          "net_pct": -3.493
+        },
+        {
+          "as_of": "2026-08-04",
+          "value": -4670.0,
+          "unit": "Kontrakte",
+          "net_pct": -2.296
+        },
+        {
+          "as_of": "2026-07-28",
+          "value": -8773.0,
+          "unit": "Kontrakte",
+          "net_pct": -4.36
+        },
+        {
+          "as_of": "2026-07-21",
+          "value": -6976.0,
+          "unit": "Kontrakte",
+          "net_pct": -3.461
+        },
+        {
+          "as_of": "2026-07-14",
+          "value": -7114.0,
+          "unit": "Kontrakte",
+          "net_pct": -3.492
+        },
+        {
+          "as_of": "2026-07-07",
+          "value": -5864.0,
+          "unit": "Kontrakte",
+          "net_pct": -2.962
+        },
+        {
+          "as_of": "2026-06-30",
+          "value": -10525.0,
+          "unit": "Kontrakte",
+          "net_pct": -5.644
+        },
+        {
+          "as_of": "2026-06-23",
+          "value": -18099.0,
+          "unit": "Kontrakte",
+          "net_pct": -9.917
+        },
+        {
+          "as_of": "2026-06-16",
+          "value": -20556.0,
+          "unit": "Kontrakte",
+          "net_pct": -10.65
+        },
+        {
+          "as_of": "2026-06-09",
+          "value": -23084.0,
+          "unit": "Kontrakte",
+          "net_pct": -11.358
+        },
+        {
+          "as_of": "2026-06-02",
+          "value": -16604.0,
+          "unit": "Kontrakte",
+          "net_pct": -8.097
+        },
+        {
+          "as_of": "2026-05-26",
+          "value": -13816.0,
+          "unit": "Kontrakte",
+          "net_pct": -6.808
+        },
+        {
+          "as_of": "2026-05-19",
+          "value": -12462.0,
+          "unit": "Kontrakte",
+          "net_pct": -6.438
+        },
+        {
+          "as_of": "2026-05-12",
+          "value": -9912.0,
+          "unit": "Kontrakte",
+          "net_pct": -5.1
+        },
+        {
+          "as_of": "2026-05-05",
+          "value": -11592.0,
+          "unit": "Kontrakte",
+          "net_pct": -5.786
+        },
+        {
+          "as_of": "2026-04-28",
+          "value": -17106.0,
+          "unit": "Kontrakte",
+          "net_pct": -8.678
+        },
+        {
+          "as_of": "2026-04-21",
+          "value": -13361.0,
+          "unit": "Kontrakte",
+          "net_pct": -6.869
+        },
+        {
+          "as_of": "2026-04-14",
+          "value": -14015.0,
+          "unit": "Kontrakte",
+          "net_pct": -7.129
+        },
+        {
+          "as_of": "2026-04-07",
+          "value": -12616.0,
+          "unit": "Kontrakte",
+          "net_pct": -6.156
+        },
+        {
+          "as_of": "2026-03-31",
+          "value": -10132.0,
+          "unit": "Kontrakte",
+          "net_pct": -4.978
+        },
+        {
+          "as_of": "2026-03-24",
+          "value": -9114.0,
+          "unit": "Kontrakte",
+          "net_pct": -4.686
+        },
+        {
+          "as_of": "2026-03-17",
+          "value": -7104.0,
+          "unit": "Kontrakte",
+          "net_pct": -3.753
+        },
+        {
+          "as_of": "2026-03-10",
+          "value": -7726.0,
+          "unit": "Kontrakte",
+          "net_pct": -4.024
+        },
+        {
+          "as_of": "2026-03-03",
+          "value": -4087.0,
+          "unit": "Kontrakte",
+          "net_pct": -2.131
+        },
+        {
+          "as_of": "2026-02-24",
+          "value": -6916.0,
+          "unit": "Kontrakte",
+          "net_pct": -3.987
+        },
+        {
+          "as_of": "2026-02-17",
+          "value": -11874.0,
+          "unit": "Kontrakte",
+          "net_pct": -7.678
+        },
+        {
+          "as_of": "2026-02-10",
+          "value": -11494.0,
+          "unit": "Kontrakte",
+          "net_pct": -7.06
+        },
+        {
+          "as_of": "2026-02-03",
+          "value": -10330.0,
+          "unit": "Kontrakte",
+          "net_pct": -6.446
+        },
+        {
+          "as_of": "2026-01-27",
+          "value": -9503.0,
+          "unit": "Kontrakte",
+          "net_pct": -6.361
+        },
+        {
+          "as_of": "2026-01-20",
+          "value": -11329.0,
+          "unit": "Kontrakte",
+          "net_pct": -7.786
+        },
+        {
+          "as_of": "2026-01-13",
+          "value": -7107.0,
+          "unit": "Kontrakte",
+          "net_pct": -5.133
+        },
+        {
+          "as_of": "2026-01-06",
+          "value": 141.0,
+          "unit": "Kontrakte",
+          "net_pct": 0.111
+        },
+        {
+          "as_of": "2025-12-30",
+          "value": -1716.0,
+          "unit": "Kontrakte",
+          "net_pct": -1.384
+        },
+        {
+          "as_of": "2025-12-23",
+          "value": -3372.0,
+          "unit": "Kontrakte",
+          "net_pct": -2.721
+        },
+        {
+          "as_of": "2025-12-16",
+          "value": -4433.0,
+          "unit": "Kontrakte",
+          "net_pct": -3.715
+        },
+        {
+          "as_of": "2025-12-09",
+          "value": -8498.0,
+          "unit": "Kontrakte",
+          "net_pct": -6.886
+        },
+        {
+          "as_of": "2025-12-02",
+          "value": -12703.0,
+          "unit": "Kontrakte",
+          "net_pct": -10.629
+        },
+        {
+          "as_of": "2025-11-25",
+          "value": -11088.0,
+          "unit": "Kontrakte",
+          "net_pct": -9.291
+        },
+        {
+          "as_of": "2025-11-18",
+          "value": -8567.0,
+          "unit": "Kontrakte",
+          "net_pct": -7.395
+        },
+        {
+          "as_of": "2025-11-10",
+          "value": 1527.0,
+          "unit": "Kontrakte",
+          "net_pct": 1.28
+        },
+        {
+          "as_of": "2025-11-04",
+          "value": 3999.0,
+          "unit": "Kontrakte",
+          "net_pct": 3.255
+        },
+        {
+          "as_of": "2025-10-28",
+          "value": 1981.0,
+          "unit": "Kontrakte",
+          "net_pct": 1.624
+        },
+        {
+          "as_of": "2025-10-21",
+          "value": -918.0,
+          "unit": "Kontrakte",
+          "net_pct": -0.75
+        },
+        {
+          "as_of": "2025-10-14",
+          "value": 609.0,
+          "unit": "Kontrakte",
+          "net_pct": 0.506
+        },
+        {
+          "as_of": "2025-10-07",
+          "value": 5730.0,
+          "unit": "Kontrakte",
+          "net_pct": 4.75
+        },
+        {
+          "as_of": "2025-09-30",
+          "value": 6622.0,
+          "unit": "Kontrakte",
+          "net_pct": 5.859
+        },
+        {
+          "as_of": "2025-09-23",
+          "value": 6852.0,
+          "unit": "Kontrakte",
+          "net_pct": 6.627
+        },
+        {
+          "as_of": "2025-09-16",
+          "value": 8348.0,
+          "unit": "Kontrakte",
+          "net_pct": 8.61
+        },
+        {
+          "as_of": "2025-09-09",
+          "value": 8610.0,
+          "unit": "Kontrakte",
+          "net_pct": 9.179
+        },
+        {
+          "as_of": "2025-09-02",
+          "value": 9703.0,
+          "unit": "Kontrakte",
+          "net_pct": 10.757
+        },
+        {
+          "as_of": "2025-08-26",
+          "value": 10753.0,
+          "unit": "Kontrakte",
+          "net_pct": 11.991
+        },
+        {
+          "as_of": "2025-08-19",
+          "value": 13549.0,
+          "unit": "Kontrakte",
+          "net_pct": 14.726
+        },
+        {
+          "as_of": "2025-08-12",
+          "value": 14296.0,
+          "unit": "Kontrakte",
+          "net_pct": 14.621
+        },
+        {
+          "as_of": "2025-08-05",
+          "value": 11137.0,
+          "unit": "Kontrakte",
+          "net_pct": 11.716
+        },
+        {
+          "as_of": "2025-07-29",
+          "value": 10798.0,
+          "unit": "Kontrakte",
+          "net_pct": 11.509
+        },
+        {
+          "as_of": "2025-07-22",
+          "value": 9053.0,
+          "unit": "Kontrakte",
+          "net_pct": 9.713
+        },
+        {
+          "as_of": "2025-07-15",
+          "value": 11857.0,
+          "unit": "Kontrakte",
+          "net_pct": 12.352
+        },
+        {
+          "as_of": "2025-07-08",
+          "value": 13231.0,
+          "unit": "Kontrakte",
+          "net_pct": 14.327
+        },
+        {
+          "as_of": "2025-07-01",
+          "value": 15242.0,
+          "unit": "Kontrakte",
+          "net_pct": 17.246
+        },
+        {
+          "as_of": "2025-06-24",
+          "value": 14621.0,
+          "unit": "Kontrakte",
+          "net_pct": 16.572
+        },
+        {
+          "as_of": "2025-06-17",
+          "value": 17471.0,
+          "unit": "Kontrakte",
+          "net_pct": 19.534
+        },
+        {
+          "as_of": "2025-06-10",
+          "value": 16408.0,
+          "unit": "Kontrakte",
+          "net_pct": 16.399
+        },
+        {
+          "as_of": "2025-06-03",
+          "value": 16174.0,
+          "unit": "Kontrakte",
+          "net_pct": 16.137
+        },
+        {
+          "as_of": "2025-05-27",
+          "value": 19097.0,
+          "unit": "Kontrakte",
+          "net_pct": 18.817
+        },
+        {
+          "as_of": "2025-05-20",
+          "value": 22069.0,
+          "unit": "Kontrakte",
+          "net_pct": 21.134
+        },
+        {
+          "as_of": "2025-05-13",
+          "value": 18866.0,
+          "unit": "Kontrakte",
+          "net_pct": 19.471
+        },
+        {
+          "as_of": "2025-05-06",
+          "value": 14810.0,
+          "unit": "Kontrakte",
+          "net_pct": 16.304
+        },
+        {
+          "as_of": "2025-04-29",
+          "value": 15263.0,
+          "unit": "Kontrakte",
+          "net_pct": 17.01
+        },
+        {
+          "as_of": "2025-04-22",
+          "value": 13933.0,
+          "unit": "Kontrakte",
+          "net_pct": 16.03
+        },
+        {
+          "as_of": "2025-04-15",
+          "value": 12619.0,
+          "unit": "Kontrakte",
+          "net_pct": 14.014
+        },
+        {
+          "as_of": "2025-04-08",
+          "value": 17166.0,
+          "unit": "Kontrakte",
+          "net_pct": 17.96
+        },
+        {
+          "as_of": "2025-04-01",
+          "value": 17242.0,
+          "unit": "Kontrakte",
+          "net_pct": 15.792
+        },
+        {
+          "as_of": "2025-03-25",
+          "value": 15340.0,
+          "unit": "Kontrakte",
+          "net_pct": 14.815
+        },
+        {
+          "as_of": "2025-03-18",
+          "value": 14626.0,
+          "unit": "Kontrakte",
+          "net_pct": 13.951
+        },
+        {
+          "as_of": "2025-03-11",
+          "value": 15733.0,
+          "unit": "Kontrakte",
+          "net_pct": 14.994
+        },
+        {
+          "as_of": "2025-03-04",
+          "value": 16299.0,
+          "unit": "Kontrakte",
+          "net_pct": 16.09
+        },
+        {
+          "as_of": "2025-02-25",
+          "value": 18466.0,
+          "unit": "Kontrakte",
+          "net_pct": 16.994
+        },
+        {
+          "as_of": "2025-02-18",
+          "value": 29574.0,
+          "unit": "Kontrakte",
+          "net_pct": 25.501
+        },
+        {
+          "as_of": "2025-02-11",
+          "value": 29808.0,
+          "unit": "Kontrakte",
+          "net_pct": 24.631
+        },
+        {
+          "as_of": "2025-02-04",
+          "value": 31972.0,
+          "unit": "Kontrakte",
+          "net_pct": 24.896
+        },
+        {
+          "as_of": "2025-01-28",
+          "value": 34351.0,
+          "unit": "Kontrakte",
+          "net_pct": 27.841
+        },
+        {
+          "as_of": "2025-01-21",
+          "value": 35522.0,
+          "unit": "Kontrakte",
+          "net_pct": 28.568
+        },
+        {
+          "as_of": "2025-01-14",
+          "value": 35498.0,
+          "unit": "Kontrakte",
+          "net_pct": 28.417
+        },
+        {
+          "as_of": "2025-01-07",
+          "value": 35138.0,
+          "unit": "Kontrakte",
+          "net_pct": 27.759
+        },
+        {
+          "as_of": "2024-12-31",
+          "value": 38090.0,
+          "unit": "Kontrakte",
+          "net_pct": 30.236
+        },
+        {
+          "as_of": "2024-12-24",
+          "value": 37067.0,
+          "unit": "Kontrakte",
+          "net_pct": 29.57
+        },
+        {
+          "as_of": "2024-12-17",
+          "value": 35626.0,
+          "unit": "Kontrakte",
+          "net_pct": 27.838
+        },
+        {
+          "as_of": "2024-12-10",
+          "value": 38253.0,
+          "unit": "Kontrakte",
+          "net_pct": 29.627
+        },
+        {
+          "as_of": "2024-12-03",
+          "value": 40391.0,
+          "unit": "Kontrakte",
+          "net_pct": 31.014
+        },
+        {
+          "as_of": "2024-11-26",
+          "value": 41353.0,
+          "unit": "Kontrakte",
+          "net_pct": 31.765
+        },
+        {
+          "as_of": "2024-11-19",
+          "value": 38020.0,
+          "unit": "Kontrakte",
+          "net_pct": 29.373
+        },
+        {
+          "as_of": "2024-11-12",
+          "value": 34732.0,
+          "unit": "Kontrakte",
+          "net_pct": 28.39
+        },
+        {
+          "as_of": "2024-11-05",
+          "value": 33353.0,
+          "unit": "Kontrakte",
+          "net_pct": 26.491
+        },
+        {
+          "as_of": "2024-10-29",
+          "value": 35583.0,
+          "unit": "Kontrakte",
+          "net_pct": 27.082
+        },
+        {
+          "as_of": "2024-10-22",
+          "value": 38614.0,
+          "unit": "Kontrakte",
+          "net_pct": 27.529
+        },
+        {
+          "as_of": "2024-10-15",
+          "value": 40854.0,
+          "unit": "Kontrakte",
+          "net_pct": 28.643
+        },
+        {
+          "as_of": "2024-10-08",
+          "value": 38120.0,
+          "unit": "Kontrakte",
+          "net_pct": 27.745
+        },
+        {
+          "as_of": "2024-10-01",
+          "value": 39976.0,
+          "unit": "Kontrakte",
+          "net_pct": 26.97
+        },
+        {
+          "as_of": "2024-09-24",
+          "value": 38004.0,
+          "unit": "Kontrakte",
+          "net_pct": 25.737
+        },
+        {
+          "as_of": "2024-09-17",
+          "value": 35355.0,
+          "unit": "Kontrakte",
+          "net_pct": 24.649
+        },
+        {
+          "as_of": "2024-09-10",
+          "value": 31709.0,
+          "unit": "Kontrakte",
+          "net_pct": 22.888
+        },
+        {
+          "as_of": "2024-09-03",
+          "value": 32025.0,
+          "unit": "Kontrakte",
+          "net_pct": 23.135
+        },
+        {
+          "as_of": "2024-08-27",
+          "value": 33267.0,
+          "unit": "Kontrakte",
+          "net_pct": 23.989
+        },
+        {
+          "as_of": "2024-08-20",
+          "value": 31436.0,
+          "unit": "Kontrakte",
+          "net_pct": 23.557
+        },
+        {
+          "as_of": "2024-08-13",
+          "value": 30301.0,
+          "unit": "Kontrakte",
+          "net_pct": 22.457
+        },
+        {
+          "as_of": "2024-08-06",
+          "value": 27774.0,
+          "unit": "Kontrakte",
+          "net_pct": 20.234
+        },
+        {
+          "as_of": "2024-07-30",
+          "value": 25727.0,
+          "unit": "Kontrakte",
+          "net_pct": 18.339
+        },
+        {
+          "as_of": "2024-07-23",
+          "value": 25975.0,
+          "unit": "Kontrakte",
+          "net_pct": 18.627
+        },
+        {
+          "as_of": "2024-07-16",
+          "value": 24071.0,
+          "unit": "Kontrakte",
+          "net_pct": 17.468
+        },
+        {
+          "as_of": "2024-07-09",
+          "value": 22940.0,
+          "unit": "Kontrakte",
+          "net_pct": 16.571
+        },
+        {
+          "as_of": "2024-07-02",
+          "value": 22039.0,
+          "unit": "Kontrakte",
+          "net_pct": 16.3
+        },
+        {
+          "as_of": "2024-06-25",
+          "value": 23099.0,
+          "unit": "Kontrakte",
+          "net_pct": 17.156
+        },
+        {
+          "as_of": "2024-06-18",
+          "value": 26534.0,
+          "unit": "Kontrakte",
+          "net_pct": 19.272
+        },
+        {
+          "as_of": "2024-06-11",
+          "value": 27281.0,
+          "unit": "Kontrakte",
+          "net_pct": 19.303
+        },
+        {
+          "as_of": "2024-06-04",
+          "value": 27637.0,
+          "unit": "Kontrakte",
+          "net_pct": 17.725
+        },
+        {
+          "as_of": "2024-05-28",
+          "value": 25433.0,
+          "unit": "Kontrakte",
+          "net_pct": 16.632
+        },
+        {
+          "as_of": "2024-05-21",
+          "value": 22535.0,
+          "unit": "Kontrakte",
+          "net_pct": 15.292
+        },
+        {
+          "as_of": "2024-05-14",
+          "value": 21875.0,
+          "unit": "Kontrakte",
+          "net_pct": 14.948
+        },
+        {
+          "as_of": "2024-05-07",
+          "value": 21504.0,
+          "unit": "Kontrakte",
+          "net_pct": 14.566
+        },
+        {
+          "as_of": "2024-04-30",
+          "value": 20195.0,
+          "unit": "Kontrakte",
+          "net_pct": 13.283
+        },
+        {
+          "as_of": "2024-04-23",
+          "value": 17512.0,
+          "unit": "Kontrakte",
+          "net_pct": 11.454
+        },
+        {
+          "as_of": "2024-04-16",
+          "value": 20174.0,
+          "unit": "Kontrakte",
+          "net_pct": 12.662
+        },
+        {
+          "as_of": "2024-04-09",
+          "value": 25395.0,
+          "unit": "Kontrakte",
+          "net_pct": 15.338
+        },
+        {
+          "as_of": "2024-04-02",
+          "value": 25508.0,
+          "unit": "Kontrakte",
+          "net_pct": 13.858
+        },
+        {
+          "as_of": "2024-03-26",
+          "value": 31306.0,
+          "unit": "Kontrakte",
+          "net_pct": 15.551
+        },
+        {
+          "as_of": "2024-03-19",
+          "value": 34157.0,
+          "unit": "Kontrakte",
+          "net_pct": 16.488
+        },
+        {
+          "as_of": "2024-03-12",
+          "value": 41314.0,
+          "unit": "Kontrakte",
+          "net_pct": 19.609
+        },
+        {
+          "as_of": "2024-03-05",
+          "value": 43044.0,
+          "unit": "Kontrakte",
+          "net_pct": 20.764
+        },
+        {
+          "as_of": "2024-02-27",
+          "value": 45112.0,
+          "unit": "Kontrakte",
+          "net_pct": 20.425
+        },
+        {
+          "as_of": "2024-02-20",
+          "value": 52355.0,
+          "unit": "Kontrakte",
+          "net_pct": 20.933
+        },
+        {
+          "as_of": "2024-02-13",
+          "value": 56217.0,
+          "unit": "Kontrakte",
+          "net_pct": 20.698
+        },
+        {
+          "as_of": "2024-02-06",
+          "value": 69519.0,
+          "unit": "Kontrakte",
+          "net_pct": 21.883
+        },
+        {
+          "as_of": "2024-01-30",
+          "value": 77231.0,
+          "unit": "Kontrakte",
+          "net_pct": 23.603
+        },
+        {
+          "as_of": "2024-01-23",
+          "value": 82572.0,
+          "unit": "Kontrakte",
+          "net_pct": 24.747
+        },
+        {
+          "as_of": "2024-01-16",
+          "value": 74665.0,
+          "unit": "Kontrakte",
+          "net_pct": 22.932
+        },
+        {
+          "as_of": "2024-01-09",
+          "value": 70261.0,
+          "unit": "Kontrakte",
+          "net_pct": 22.086
+        },
+        {
+          "as_of": "2024-01-02",
+          "value": 73391.0,
+          "unit": "Kontrakte",
+          "net_pct": 23.374
+        },
+        {
+          "as_of": "2023-12-26",
+          "value": 71592.0,
+          "unit": "Kontrakte",
+          "net_pct": 23.682
+        },
+        {
+          "as_of": "2023-12-19",
+          "value": 73181.0,
+          "unit": "Kontrakte",
+          "net_pct": 24.79
+        },
+        {
+          "as_of": "2023-12-12",
+          "value": 71919.0,
+          "unit": "Kontrakte",
+          "net_pct": 24.606
+        },
+        {
+          "as_of": "2023-12-05",
+          "value": 71029.0,
+          "unit": "Kontrakte",
+          "net_pct": 25.213
+        },
+        {
+          "as_of": "2023-11-28",
+          "value": 77119.0,
+          "unit": "Kontrakte",
+          "net_pct": 26.946
+        },
+        {
+          "as_of": "2023-11-21",
+          "value": 78564.0,
+          "unit": "Kontrakte",
+          "net_pct": 28.191
+        },
+        {
+          "as_of": "2023-11-14",
+          "value": 76570.0,
+          "unit": "Kontrakte",
+          "net_pct": 25.645
+        },
+        {
+          "as_of": "2023-11-07",
+          "value": 76829.0,
+          "unit": "Kontrakte",
+          "net_pct": 24.928
+        },
+        {
+          "as_of": "2023-10-31",
+          "value": 69459.0,
+          "unit": "Kontrakte",
+          "net_pct": 22.427
+        },
+        {
+          "as_of": "2023-10-24",
+          "value": 70165.0,
+          "unit": "Kontrakte",
+          "net_pct": 22.47
+        },
+        {
+          "as_of": "2023-10-17",
+          "value": 60684.0,
+          "unit": "Kontrakte",
+          "net_pct": 21.298
+        },
+        {
+          "as_of": "2023-10-10",
+          "value": 53014.0,
+          "unit": "Kontrakte",
+          "net_pct": 18.829
+        },
+        {
+          "as_of": "2023-10-03",
+          "value": 56384.0,
+          "unit": "Kontrakte",
+          "net_pct": 19.834
+        },
+        {
+          "as_of": "2023-09-26",
+          "value": 67025.0,
+          "unit": "Kontrakte",
+          "net_pct": 22.831
+        },
+        {
+          "as_of": "2023-09-19",
+          "value": 78271.0,
+          "unit": "Kontrakte",
+          "net_pct": 26.343
+        },
+        {
+          "as_of": "2023-09-12",
+          "value": 76574.0,
+          "unit": "Kontrakte",
+          "net_pct": 25.735
+        },
+        {
+          "as_of": "2023-09-05",
+          "value": 75343.0,
+          "unit": "Kontrakte",
+          "net_pct": 25.963
+        },
+        {
+          "as_of": "2023-08-29",
+          "value": 73537.0,
+          "unit": "Kontrakte",
+          "net_pct": 25.527
+        },
+        {
+          "as_of": "2023-08-22",
+          "value": 67522.0,
+          "unit": "Kontrakte",
+          "net_pct": 24.617
+        },
+        {
+          "as_of": "2023-08-15",
+          "value": 66586.0,
+          "unit": "Kontrakte",
+          "net_pct": 24.274
+        },
+        {
+          "as_of": "2023-08-08",
+          "value": 68986.0,
+          "unit": "Kontrakte",
+          "net_pct": 23.337
+        },
+        {
+          "as_of": "2023-08-01",
+          "value": 79107.0,
+          "unit": "Kontrakte",
+          "net_pct": 22.54
+        },
+        {
+          "as_of": "2023-07-25",
+          "value": 78323.0,
+          "unit": "Kontrakte",
+          "net_pct": 21.855
+        },
+        {
+          "as_of": "2023-07-18",
+          "value": 73534.0,
+          "unit": "Kontrakte",
+          "net_pct": 20.792
+        },
+        {
+          "as_of": "2023-07-11",
+          "value": 71362.0,
+          "unit": "Kontrakte",
+          "net_pct": 20.393
+        },
+        {
+          "as_of": "2023-07-03",
+          "value": 74496.0,
+          "unit": "Kontrakte",
+          "net_pct": 21.552
+        },
+        {
+          "as_of": "2023-06-27",
+          "value": 70076.0,
+          "unit": "Kontrakte",
+          "net_pct": 20.621
+        },
+        {
+          "as_of": "2023-06-20",
+          "value": 66984.0,
+          "unit": "Kontrakte",
+          "net_pct": 19.648
+        },
+        {
+          "as_of": "2023-06-13",
+          "value": 72089.0,
+          "unit": "Kontrakte",
+          "net_pct": 21.645
+        },
+        {
+          "as_of": "2023-06-06",
+          "value": 56411.0,
+          "unit": "Kontrakte",
+          "net_pct": 16.803
+        },
+        {
+          "as_of": "2023-05-30",
+          "value": 51533.0,
+          "unit": "Kontrakte",
+          "net_pct": 15.219
+        },
+        {
+          "as_of": "2023-05-23",
+          "value": 52888.0,
+          "unit": "Kontrakte",
+          "net_pct": 15.754
+        },
+        {
+          "as_of": "2023-05-16",
+          "value": 50995.0,
+          "unit": "Kontrakte",
+          "net_pct": 15.326
+        },
+        {
+          "as_of": "2023-05-09",
+          "value": 50092.0,
+          "unit": "Kontrakte",
+          "net_pct": 15.307
+        },
+        {
+          "as_of": "2023-05-02",
+          "value": 49725.0,
+          "unit": "Kontrakte",
+          "net_pct": 15.4
+        },
+        {
+          "as_of": "2023-04-25",
+          "value": 53563.0,
+          "unit": "Kontrakte",
+          "net_pct": 16.705
+        },
+        {
+          "as_of": "2023-04-18",
+          "value": 53704.0,
+          "unit": "Kontrakte",
+          "net_pct": 16.262
+        },
+        {
+          "as_of": "2023-04-11",
+          "value": 52162.0,
+          "unit": "Kontrakte",
+          "net_pct": 14.997
+        },
+        {
+          "as_of": "2023-04-04",
+          "value": 52292.0,
+          "unit": "Kontrakte",
+          "net_pct": 12.982
+        },
+        {
+          "as_of": "2023-03-28",
+          "value": 51157.0,
+          "unit": "Kontrakte",
+          "net_pct": 13.676
+        },
+        {
+          "as_of": "2023-03-21",
+          "value": 20459.0,
+          "unit": "Kontrakte",
+          "net_pct": 5.929
+        },
+        {
+          "as_of": "2023-03-14",
+          "value": 16261.0,
+          "unit": "Kontrakte",
+          "net_pct": 4.607
+        },
+        {
+          "as_of": "2023-03-07",
+          "value": 44593.0,
+          "unit": "Kontrakte",
+          "net_pct": 12.916
+        },
+        {
+          "as_of": "2023-02-28",
+          "value": 46018.0,
+          "unit": "Kontrakte",
+          "net_pct": 14.051
+        },
+        {
+          "as_of": "2023-02-21",
+          "value": 33975.0,
+          "unit": "Kontrakte",
+          "net_pct": 11.5
+        },
+        {
+          "as_of": "2023-02-14",
+          "value": 13806.0,
+          "unit": "Kontrakte",
+          "net_pct": 4.863
+        },
+        {
+          "as_of": "2023-02-07",
+          "value": 2413.0,
+          "unit": "Kontrakte",
+          "net_pct": 0.853
+        },
+        {
+          "as_of": "2023-01-31",
+          "value": 6091.0,
+          "unit": "Kontrakte",
+          "net_pct": 2.021
+        },
+        {
+          "as_of": "2023-01-24",
+          "value": 4504.0,
+          "unit": "Kontrakte",
+          "net_pct": 1.538
+        },
+        {
+          "as_of": "2023-01-17",
+          "value": 14718.0,
+          "unit": "Kontrakte",
+          "net_pct": 4.84
+        },
+        {
+          "as_of": "2023-01-10",
+          "value": 16948.0,
+          "unit": "Kontrakte",
+          "net_pct": 5.693
+        },
+        {
+          "as_of": "2023-01-03",
+          "value": 17004.0,
+          "unit": "Kontrakte",
+          "net_pct": 6.066
+        },
+        {
+          "as_of": "2022-12-27",
+          "value": 21061.0,
+          "unit": "Kontrakte",
+          "net_pct": 7.789
+        },
+        {
+          "as_of": "2022-12-20",
+          "value": 1557.0,
+          "unit": "Kontrakte",
+          "net_pct": 0.579
+        },
+        {
+          "as_of": "2022-12-13",
+          "value": 3681.0,
+          "unit": "Kontrakte",
+          "net_pct": 1.383
+        },
+        {
+          "as_of": "2022-12-06",
+          "value": -3896.0,
+          "unit": "Kontrakte",
+          "net_pct": -1.508
+        },
+        {
+          "as_of": "2022-11-29",
+          "value": -11493.0,
+          "unit": "Kontrakte",
+          "net_pct": -4.43
+        },
+        {
+          "as_of": "2022-11-22",
+          "value": -10172.0,
+          "unit": "Kontrakte",
+          "net_pct": -3.994
+        },
+        {
+          "as_of": "2022-11-15",
+          "value": 5202.0,
+          "unit": "Kontrakte",
+          "net_pct": 1.975
+        },
+        {
+          "as_of": "2022-11-08",
+          "value": -14114.0,
+          "unit": "Kontrakte",
+          "net_pct": -4.997
+        },
+        {
+          "as_of": "2022-11-01",
+          "value": -46570.0,
+          "unit": "Kontrakte",
+          "net_pct": -14.771
+        },
+        {
+          "as_of": "2022-10-25",
+          "value": -41714.0,
+          "unit": "Kontrakte",
+          "net_pct": -13.566
+        },
+        {
+          "as_of": "2022-10-18",
+          "value": -24789.0,
+          "unit": "Kontrakte",
+          "net_pct": -8.18
+        },
+        {
+          "as_of": "2022-10-11",
+          "value": -19300.0,
+          "unit": "Kontrakte",
+          "net_pct": -6.462
+        },
+        {
+          "as_of": "2022-10-04",
+          "value": -36136.0,
+          "unit": "Kontrakte",
+          "net_pct": -11.457
+        },
+        {
+          "as_of": "2022-09-27",
+          "value": -48022.0,
+          "unit": "Kontrakte",
+          "net_pct": -15.332
+        },
+        {
+          "as_of": "2022-09-20",
+          "value": -39170.0,
+          "unit": "Kontrakte",
+          "net_pct": -13.092
+        },
+        {
+          "as_of": "2022-09-13",
+          "value": -38773.0,
+          "unit": "Kontrakte",
+          "net_pct": -12.873
+        },
+        {
+          "as_of": "2022-09-06",
+          "value": -26114.0,
+          "unit": "Kontrakte",
+          "net_pct": -8.96
+        },
+        {
+          "as_of": "2022-08-30",
+          "value": -20439.0,
+          "unit": "Kontrakte",
+          "net_pct": -7.05
+        },
+        {
+          "as_of": "2022-08-23",
+          "value": -31853.0,
+          "unit": "Kontrakte",
+          "net_pct": -10.852
+        },
+        {
+          "as_of": "2022-08-16",
+          "value": -31021.0,
+          "unit": "Kontrakte",
+          "net_pct": -10.334
+        },
+        {
+          "as_of": "2022-08-09",
+          "value": -33867.0,
+          "unit": "Kontrakte",
+          "net_pct": -10.923
+        },
+        {
+          "as_of": "2022-08-02",
+          "value": -32916.0,
+          "unit": "Kontrakte",
+          "net_pct": -10.417
+        },
+        {
+          "as_of": "2022-07-26",
+          "value": -24991.0,
+          "unit": "Kontrakte",
+          "net_pct": -7.975
+        },
+        {
+          "as_of": "2022-07-19",
+          "value": -28959.0,
+          "unit": "Kontrakte",
+          "net_pct": -9.35
+        },
+        {
+          "as_of": "2022-07-12",
+          "value": -27343.0,
+          "unit": "Kontrakte",
+          "net_pct": -8.889
+        },
+        {
+          "as_of": "2022-07-05",
+          "value": -29764.0,
+          "unit": "Kontrakte",
+          "net_pct": -9.43
+        },
+        {
+          "as_of": "2022-06-28",
+          "value": -10835.0,
+          "unit": "Kontrakte",
+          "net_pct": -3.568
+        },
+        {
+          "as_of": "2022-06-21",
+          "value": -15572.0,
+          "unit": "Kontrakte",
+          "net_pct": -5.034
+        },
+        {
+          "as_of": "2022-06-14",
+          "value": -21269.0,
+          "unit": "Kontrakte",
+          "net_pct": -6.798
+        },
+        {
+          "as_of": "2022-06-07",
+          "value": -2779.0,
+          "unit": "Kontrakte",
+          "net_pct": -0.969
+        },
+        {
+          "as_of": "2022-05-31",
+          "value": -12394.0,
+          "unit": "Kontrakte",
+          "net_pct": -4.053
+        },
+        {
+          "as_of": "2022-05-24",
+          "value": -13633.0,
+          "unit": "Kontrakte",
+          "net_pct": -4.576
+        },
+        {
+          "as_of": "2022-05-17",
+          "value": -662.0,
+          "unit": "Kontrakte",
+          "net_pct": -0.227
+        },
+        {
+          "as_of": "2022-05-10",
+          "value": 3937.0,
+          "unit": "Kontrakte",
+          "net_pct": 1.398
+        },
+        {
+          "as_of": "2022-05-03",
+          "value": 22485.0,
+          "unit": "Kontrakte",
+          "net_pct": 8.807
+        },
+        {
+          "as_of": "2022-04-26",
+          "value": 11943.0,
+          "unit": "Kontrakte",
+          "net_pct": 4.764
+        },
+        {
+          "as_of": "2022-04-19",
+          "value": 27376.0,
+          "unit": "Kontrakte",
+          "net_pct": 11.386
+        },
+        {
+          "as_of": "2022-04-12",
+          "value": 32415.0,
+          "unit": "Kontrakte",
+          "net_pct": 13.519
+        },
+        {
+          "as_of": "2022-04-05",
+          "value": 29296.0,
+          "unit": "Kontrakte",
+          "net_pct": 12.486
+        },
+        {
+          "as_of": "2022-03-29",
+          "value": 30937.0,
+          "unit": "Kontrakte",
+          "net_pct": 12.81
+        },
+        {
+          "as_of": "2022-03-22",
+          "value": 22105.0,
+          "unit": "Kontrakte",
+          "net_pct": 8.978
+        },
+        {
+          "as_of": "2022-03-15",
+          "value": 26882.0,
+          "unit": "Kontrakte",
+          "net_pct": 11.199
+        },
+        {
+          "as_of": "2022-03-08",
+          "value": 23841.0,
+          "unit": "Kontrakte",
+          "net_pct": 9.785
+        },
+        {
+          "as_of": "2022-03-01",
+          "value": 15452.0,
+          "unit": "Kontrakte",
+          "net_pct": 6.125
+        },
+        {
+          "as_of": "2022-02-22",
+          "value": 32898.0,
+          "unit": "Kontrakte",
+          "net_pct": 12.822
+        },
+        {
+          "as_of": "2022-02-15",
+          "value": 41381.0,
+          "unit": "Kontrakte",
+          "net_pct": 15.912
+        },
+        {
+          "as_of": "2022-02-08",
+          "value": 33419.0,
+          "unit": "Kontrakte",
+          "net_pct": 13.348
+        },
+        {
+          "as_of": "2022-02-01",
+          "value": 14439.0,
+          "unit": "Kontrakte",
+          "net_pct": 6.005
+        },
+        {
+          "as_of": "2022-01-25",
+          "value": 18310.0,
+          "unit": "Kontrakte",
+          "net_pct": 7.296
+        },
+        {
+          "as_of": "2022-01-18",
+          "value": 19749.0,
+          "unit": "Kontrakte",
+          "net_pct": 8.169
+        },
+        {
+          "as_of": "2022-01-11",
+          "value": 722.0,
+          "unit": "Kontrakte",
+          "net_pct": 0.31
+        },
+        {
+          "as_of": "2022-01-04",
+          "value": -8686.0,
+          "unit": "Kontrakte",
+          "net_pct": -3.727
+        },
+        {
+          "as_of": "2021-12-28",
+          "value": -10215.0,
+          "unit": "Kontrakte",
+          "net_pct": -4.372
+        },
+        {
+          "as_of": "2021-12-21",
+          "value": -13742.0,
+          "unit": "Kontrakte",
+          "net_pct": -5.897
+        },
+        {
+          "as_of": "2021-12-14",
+          "value": -16868.0,
+          "unit": "Kontrakte",
+          "net_pct": -7.17
+        },
+        {
+          "as_of": "2021-12-07",
+          "value": -23863.0,
+          "unit": "Kontrakte",
+          "net_pct": -9.87
+        },
+        {
+          "as_of": "2021-11-30",
+          "value": -23788.0,
+          "unit": "Kontrakte",
+          "net_pct": -9.592
+        },
+        {
+          "as_of": "2021-11-23",
+          "value": 2810.0,
+          "unit": "Kontrakte",
+          "net_pct": 1.189
+        },
+        {
+          "as_of": "2021-11-16",
+          "value": -9987.0,
+          "unit": "Kontrakte",
+          "net_pct": -4.269
+        },
+        {
+          "as_of": "2021-11-09",
+          "value": -19126.0,
+          "unit": "Kontrakte",
+          "net_pct": -8.025
+        },
+        {
+          "as_of": "2021-11-02",
+          "value": 1214.0,
+          "unit": "Kontrakte",
+          "net_pct": 0.48
+        },
+        {
+          "as_of": "2021-10-26",
+          "value": 3937.0,
+          "unit": "Kontrakte",
+          "net_pct": 1.604
+        },
+        {
+          "as_of": "2021-10-19",
+          "value": 6163.0,
+          "unit": "Kontrakte",
+          "net_pct": 2.467
+        },
+        {
+          "as_of": "2021-10-12",
+          "value": 26327.0,
+          "unit": "Kontrakte",
+          "net_pct": 10.315
+        },
+        {
+          "as_of": "2021-10-05",
+          "value": 30788.0,
+          "unit": "Kontrakte",
+          "net_pct": 12.228
+        },
+        {
+          "as_of": "2021-09-28",
+          "value": 9975.0,
+          "unit": "Kontrakte",
+          "net_pct": 4.288
+        },
+        {
+          "as_of": "2021-09-21",
+          "value": 13173.0,
+          "unit": "Kontrakte",
+          "net_pct": 5.518
+        },
+        {
+          "as_of": "2021-09-14",
+          "value": 16181.0,
+          "unit": "Kontrakte",
+          "net_pct": 6.978
+        },
+        {
+          "as_of": "2021-09-07",
+          "value": 17074.0,
+          "unit": "Kontrakte",
+          "net_pct": 7.42
+        },
+        {
+          "as_of": "2021-08-31",
+          "value": 14353.0,
+          "unit": "Kontrakte",
+          "net_pct": 6.347
+        },
+        {
+          "as_of": "2021-08-24",
+          "value": 19998.0,
+          "unit": "Kontrakte",
+          "net_pct": 8.984
+        },
+        {
+          "as_of": "2021-08-17",
+          "value": 24257.0,
+          "unit": "Kontrakte",
+          "net_pct": 10.976
+        },
+        {
+          "as_of": "2021-08-10",
+          "value": -4940.0,
+          "unit": "Kontrakte",
+          "net_pct": -2.13
+        },
+        {
+          "as_of": "2021-08-03",
+          "value": -14550.0,
+          "unit": "Kontrakte",
+          "net_pct": -5.63
+        },
+        {
+          "as_of": "2021-07-27",
+          "value": -16088.0,
+          "unit": "Kontrakte",
+          "net_pct": -6.049
+        },
+        {
+          "as_of": "2021-07-20",
+          "value": -22922.0,
+          "unit": "Kontrakte",
+          "net_pct": -8.697
+        },
+        {
+          "as_of": "2021-07-13",
+          "value": -6924.0,
+          "unit": "Kontrakte",
+          "net_pct": -2.747
+        },
+        {
+          "as_of": "2021-07-06",
+          "value": -11697.0,
+          "unit": "Kontrakte",
+          "net_pct": -4.741
+        },
+        {
+          "as_of": "2021-06-29",
+          "value": -1518.0,
+          "unit": "Kontrakte",
+          "net_pct": -0.643
+        },
+        {
+          "as_of": "2021-06-22",
+          "value": 2402.0,
+          "unit": "Kontrakte",
+          "net_pct": 1.071
+        },
+        {
+          "as_of": "2021-06-15",
+          "value": 8163.0,
+          "unit": "Kontrakte",
+          "net_pct": 3.782
+        },
+        {
+          "as_of": "2021-06-08",
+          "value": 9386.0,
+          "unit": "Kontrakte",
+          "net_pct": 4.469
+        },
+        {
+          "as_of": "2021-06-01",
+          "value": 11374.0,
+          "unit": "Kontrakte",
+          "net_pct": 5.433
+        },
+        {
+          "as_of": "2021-05-25",
+          "value": 9240.0,
+          "unit": "Kontrakte",
+          "net_pct": 4.503
+        },
+        {
+          "as_of": "2021-05-18",
+          "value": 18469.0,
+          "unit": "Kontrakte",
+          "net_pct": 9.17
+        },
+        {
+          "as_of": "2021-05-11",
+          "value": 8158.0,
+          "unit": "Kontrakte",
+          "net_pct": 4.057
+        },
+        {
+          "as_of": "2021-05-04",
+          "value": -757.0,
+          "unit": "Kontrakte",
+          "net_pct": -0.371
+        },
+        {
+          "as_of": "2021-04-27",
+          "value": 12445.0,
+          "unit": "Kontrakte",
+          "net_pct": 6.368
+        },
+        {
+          "as_of": "2021-04-20",
+          "value": 14805.0,
+          "unit": "Kontrakte",
+          "net_pct": 7.547
+        },
+        {
+          "as_of": "2021-04-13",
+          "value": 15977.0,
+          "unit": "Kontrakte",
+          "net_pct": 8.187
+        },
+        {
+          "as_of": "2021-04-06",
+          "value": 13584.0,
+          "unit": "Kontrakte",
+          "net_pct": 7.18
+        },
+        {
+          "as_of": "2021-03-30",
+          "value": 14690.0,
+          "unit": "Kontrakte",
+          "net_pct": 7.638
+        },
+        {
+          "as_of": "2021-03-23",
+          "value": 31174.0,
+          "unit": "Kontrakte",
+          "net_pct": 15.558
+        },
+        {
+          "as_of": "2021-03-16",
+          "value": 34638.0,
+          "unit": "Kontrakte",
+          "net_pct": 17.05
+        },
+        {
+          "as_of": "2021-03-09",
+          "value": 34861.0,
+          "unit": "Kontrakte",
+          "net_pct": 17.45
+        },
+        {
+          "as_of": "2021-03-02",
+          "value": 29664.0,
+          "unit": "Kontrakte",
+          "net_pct": 14.378
+        },
+        {
+          "as_of": "2021-02-23",
+          "value": 15429.0,
+          "unit": "Kontrakte",
+          "net_pct": 7.401
+        },
+        {
+          "as_of": "2021-02-16",
+          "value": 14372.0,
+          "unit": "Kontrakte",
+          "net_pct": 6.876
+        },
+        {
+          "as_of": "2021-02-09",
+          "value": 18464.0,
+          "unit": "Kontrakte",
+          "net_pct": 8.745
+        },
+        {
+          "as_of": "2021-02-02",
+          "value": 22224.0,
+          "unit": "Kontrakte",
+          "net_pct": 9.589
+        },
+        {
+          "as_of": "2021-01-26",
+          "value": 21398.0,
+          "unit": "Kontrakte",
+          "net_pct": 9.31
+        },
+        {
+          "as_of": "2021-01-19",
+          "value": 26159.0,
+          "unit": "Kontrakte",
+          "net_pct": 11.654
+        }
+      ]
     }
   },
   "contracts": {},
@@ -2389,7 +4255,7 @@
     "Brasilien": "OK",
     "Niño-3.4": "Veraltet (Stand 2026-06-01)",
     "Atlantic Niño (ATL3)": "OK",
-    "CFTC": "Abruf fehlgeschlagen (RetryError)",
+    "CFTC": "OK",
     "Crossref": "OK",
     "Normalisierter Feed": "Nicht konfiguriert",
     "CHIRPS v3": "OK",
@@ -2423,6 +4289,7 @@
     "https://mfs.deutsche-boerse.com/DETR-posttrade",
     "https://power.larc.nasa.gov/api/temporal/daily/point",
     "https://seasonal-api.open-meteo.com/v1/seasonal",
+    "https://www.cftc.gov/files/dea/history/fut_disagg_txt_2026.zip",
     "https://www.cpc.ncep.noaa.gov/data/indices/ersst5.nino.mth.91-20.ascii",
     "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for",
     "https://www.cpc.ncep.noaa.gov/products/international/ocean_monitoring/IODMI/ATL3_month.html"
