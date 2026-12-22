@@ -211,5 +211,18 @@
     "coverage": 0.3,
     "changes": {},
     "forecasts": {}
+  },
+  {
+    "timestamp": "2026-12-22T23:00:02.879443+00:00",
+    "risk": null,
+    "coverage": 0.3,
+    "changes": {
+      "climate": {
+        "vorher": 3.8,
+        "nachher": 3.3,
+        "grund": "NASA POWER · Extremniederschlag, Wasserstress und Hitze. Krankheitskomponente fehlt."
+      }
+    },
+    "forecasts": {}
   }
 ]
