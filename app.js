@@ -169,7 +169,7 @@ function overview(report, row) {
   const cot = report.ocean.CFTC?.observations || [];
   if(cot.length){
     const c=cot[0];
-    $("cot").append(element("p",(report.status.CFTC?.includes("Zwischenspeicher") ? "Gespeicherter Stand · " : "") + "Fonds am " + c.as_of + " · " + number(Math.abs(c.value)) +
+    $("cot").append(element("p",(report.status.CFTC?.includes("Zwischenspeicher") ? "Gespeicherter Stand · " : "") + "Fonds am " + when(c.as_of) + " · " + number(Math.abs(c.value)) +
       (c.value < 0 ? " Kontrakte netto short" : " Kontrakte netto long") +
       ". Positionen laut CFTC, keine Futures-Kurse."));
     for (const [key, s] of Object.entries(horizons)) if (s.cot) {
@@ -226,14 +226,14 @@ function insights(row) {
     details.append(element("summary", "Regionale Daten und Berichtsstände"));
     for (const [name, info] of Object.entries(row.signal.sources)) {
       const line = element("p");
-      line.append(sourceLink(info.url, name + " ↗"), " · " + info.date + " · " + number(info.value) +
-        (name === "ENSO" ? " % El Niño im dritten Saisonfenster" : " % zum Vorjahr"));
+      line.append(sourceLink(info.url, name + " ↗"), " · " + when(info.date) + " · " + number(info.value) +
+        (name === "ENSO" ? " % El Niño im dritten Saisonfenster" : name === "Anlieferungen" ? " % zur Vorjahreswoche" : " % zum Vorjahr"));
       details.append(line);
     }
     details.append(element("small", "ECA, CAA und NCA melden Verarbeitung. Fehlende oder veraltete Werte werden im Modell neutral ersetzt. Hafenmeldungen und ENSO dienen der Einordnung."));
     for (const [date, name, text, url] of row.signal.notes ?? []) {
       const line = element("p");
-      line.append(sourceLink(url, name + " · " + date), " · " + text);
+      line.append(sourceLink(url, name + " · " + when(date)), " · " + text);
       details.append(line);
     }
     root.append(details);
@@ -273,7 +273,7 @@ function insights(row) {
       group.append(tile);
     });
     $("world").append(element("h3", "ICCO · Weltbilanz " + w.season), group,
-      sourceLink(w.source, "Schätzung vom " + w.published + " ↗"));
+      sourceLink(w.source, "Schätzung vom " + when(w.published) + " ↗"));
   }
   const scores = Object.entries(row.backtest || {}).filter(([, r]) => r.Kalibriert);
   if (scores.length) {
@@ -292,7 +292,7 @@ function insights(row) {
   }
   if (row.calibration) {
     const c = row.calibration;
-    $("model-note").append(element("p", "Ridge-Regression · " + c.n + " Trainingsfenster bis " + c.through +
+    $("model-note").append(element("p", "Ridge-Regression · " + c.n + " Trainingsfenster bis " + when(c.through) +
       ". Tagesimpuls in Basispunkten je Standardabweichung vor Hebel, EUR/USD separat. " +
       c.labels.map((v,i) => v + " " + number(c.weights[i]*10000)).join(" · ")));
   }
@@ -301,8 +301,9 @@ function insights(row) {
 "use strict";
 
 const $ = id => document.getElementById(id);
-const number = value => new Intl.NumberFormat("de-AT", {maximumFractionDigits: 3}).format(value);
-const shown = value => value == null ? "—" : typeof value === "number" ? number(value) : String(value);
+const number = value => new Intl.NumberFormat("de-DE", {maximumFractionDigits: 3}).format(value).replace("-", "−");
+const shown = value => value == null ? "—" : typeof value === "number" ? number(value) :
+  /^\d{4}-\d\d-\d\d$/.test(value) ? when(value) : String(value);
 
 function element(tag, value) {
   const node = document.createElement(tag);
@@ -339,8 +340,15 @@ function table(id, heads, rows, empty = "Keine freigegebenen Daten vorhanden.") 
       const cell = tr.insertCell();
       if (value instanceof Node) cell.append(value);
       else cell.textContent = shown(value);
+      if (cell.textContent.length > 40) cell.className = "text";
     }
   }
+  // Zahlenspalten rechtsbündig, damit Stellen untereinander stehen.
+  heads.forEach((_, column) => {
+    const cells = [...body.rows].map(row => row.cells[column]).filter(Boolean);
+    if (!column || !cells.some(cell => /\d/.test(cell.textContent)) || !cells.every(cell => /^((€ )?[<>+−-]?\d|[–—])/.test(cell.textContent))) return;
+    [heading.cells[column], ...cells].forEach(cell => cell.classList.add("num"));
+  });
   wrap.append(content);
   host.append(wrap);
 }
@@ -393,8 +401,8 @@ function chart(id, points, unit, bounds) {
       ctx.beginPath(); ctx.moveTo(left, y(tick)); ctx.lineTo(right, y(tick)); ctx.stroke();
       ctx.fillText(number(tick), 5, y(tick) + 3);
     }
-    ctx.fillText(points[0][0].slice(0, 10), left, height - 10);
-    if (last > 0 && width > 220) ctx.fillText(points[last][0].slice(0, 10), right - 64, height - 10);
+    ctx.fillText(when(points[0][0]), left, height - 10);
+    if (last > 0 && width > 220) ctx.fillText(when(points[last][0]), right - 64, height - 10);
     ctx.strokeStyle = "#9ae5b6";
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -402,7 +410,7 @@ function chart(id, points, unit, bounds) {
     ctx.stroke();
     ctx.fillStyle = "#f3cb82";
     ctx.beginPath(); ctx.arc(x(index), y(points[index][1]), 4, 0, 2 * Math.PI); ctx.fill();
-    caption.textContent = points[index][0].slice(0, 10) + " · " + number(points[index][1]) + " " + unit;
+    caption.textContent = when(points[index][0]) + " · " + number(points[index][1]) + " " + unit;
   }
 
   canvas.addEventListener("pointermove", event => {
@@ -602,13 +610,19 @@ function dashboard(report, history) {
   $("freshness").textContent = "Lauf " + new Intl.DateTimeFormat("de-AT", {
     dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Vienna",
   }).format(new Date(report.timestamp)) + " (Wien)";
-  $("risk").textContent = report.risk == null ? "Daten fehlen" : shown(report.risk);
-  $("coverage").textContent = number(100 * report.coverage) + " % Datenabdeckung";
+  const full = intelligence(report), total = report.intelligence?.csri?.total;
+  $("risk").textContent = full ? de(total.value, 1) : report.risk == null ? "Daten fehlen" : shown(report.risk);
+  $("coverage").textContent = full ? "CSRI, Stufe " + total.level : number(100 * report.coverage) + " % Datenabdeckung";
+  $("fallback").hidden = full;
   const row = report.contracts["4RUP"];
+  if (!row) {
+    $("etc").dataset.empty = "1";
+    document.querySelector('nav a[href="#etc"]').remove();
+  }
   overview(report, row);
   $("count").textContent = shown(report.instrument.count);
   $("price").textContent = row ? shown(row.last_settlement) : "Intern";
-  $("nearest").textContent = "Xetra · " + (report.instrument.as_of ?? "Noch kein Handel erfasst");
+  $("nearest").textContent = "Xetra · " + (report.instrument.as_of ? when(report.instrument.as_of) : "Noch kein Handel erfasst");
   $("market-status").textContent = report.status["4RUP · Xetra · EUR"] +
     (row ? " · " + (row.historical_closes || 0) + " historische Schlusskurse, übrige Tage letzter Handel" : " · Kurse und Prognosen sind nur privat verfügbar.");
   if (row) {
@@ -651,12 +665,12 @@ function dashboard(report, history) {
     for (const value of values) list.append(element("li", value));
     $("scenarios").append(element("h3", label), list);
   }
-  $("weights").append(element("p", Object.entries(report.climate_weights).map(
+  if (!full) $("weights").append(element("p", Object.entries(report.climate_weights).map(
     ([name, weight]) => name + " " + number(weight * 100) + " %").join(" · ")));
-  table("weather", ["Region", "Datenstand", "Tage", "Regen mm", "Trockentage", "Hitzetage", "Wurzelfeuchte", "Score", "CHIRPS Monatsanomalie"],
+  table("weather", ["Region", "Datenstand", "Tage", "Regen mm", "Trockentage", "Hitzetage", "Wurzelfeuchte", ...(full ? [] : ["Score"]), "CHIRPS Monatsanomalie"],
     Object.entries(report.weather).map(([name, row]) =>
-      [name, row.as_of, row.days, row.rain_mm, row.dry_days, row.hot_days, row.root_wetness, row.score,
-        row.chirps ? number(row.chirps.anomaly_pct) + " % · " + row.chirps.as_of.slice(0, 7) +
+      [name, row.as_of, row.days, row.rain_mm, row.dry_days, row.hot_days, row.root_wetness, ...(full ? [] : [row.score]),
+        row.chirps ? number(row.chirps.anomaly_pct) + " % · " + when(row.chirps.as_of, "month") +
           (row.chirps.stale ? " · veraltet" : "") : "—"]));
   table("ocean", ["Indikator", "Stand", "Wert", "Einheit", "Aktualität"], Object.entries(report.ocean).map(
     ([name, row]) => row.observations ? [row.series, row.observations[0].as_of, row.observations[0].value,
@@ -691,6 +705,7 @@ function dashboard(report, history) {
     li.append(sourceLink(url));
     $("sources").append(li);
   }
+  route();
 }
 
 async function load(url) {
@@ -699,7 +714,9 @@ async function load(url) {
   return response.json();
 }
 
-Promise.all([load("report.json"), load("history.json")]).then(([report, history]) =>
-  dashboard(report, history)).catch(() => {
+// Erst starten, wenn alle Skripte geladen sind.
+document.addEventListener("DOMContentLoaded", () => Promise.all([load("report.json"), load("history.json")]).then(([report, history]) =>
+  dashboard(report, history)).catch(error => {
+  console.error(error);
   $("freshness").textContent = "Dashboarddaten konnten nicht geladen werden.";
-});
+}));
