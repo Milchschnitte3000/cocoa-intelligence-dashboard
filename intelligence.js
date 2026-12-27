@@ -215,9 +215,9 @@ function agricultureView(b, report) {
 }
 
 function fundamentalView(b) {
-  const f = b.fundamentals, long = panel("fundamental", "Weltmarktpreis seit 1971", {kind: "Historie", note: b.world.source + ". Lizenz CC BY 4.0."}), drawn = block("div");
+  const f = b.fundamentals, long = panel("fundamental", "Weltmarktpreis seit " + b.world.volatility.since, {kind: "Historie", note: b.world.source + ". Lizenz CC BY 4.0."}), drawn = block("div");
   long.body.append(drawn);
-  choice(long.tools, [[10, "10 Jahre"], [25, "25 Jahre"], [0, "Seit 1971"]], 0, years => lineChart(drawn, {series: [{name: "Monatsmittel", points: since(b.world.series, years)}], unit: "GBP/t", grain: "month", zero: true, name: "Weltmarktpreis Kakao"}), "Zeitraum");
+  choice(long.tools, [[10, "10 Jahre"], [25, "25 Jahre"], [0, "Seit " + b.world.volatility.since]], 0, years => lineChart(drawn, {series: [{name: "Monatsmittel", points: since(b.world.series, years)}], unit: "GBP/t", grain: "month", zero: true, name: "Weltmarktpreis Kakao"}), "Zeitraum");
   if (f.balance?.rows.length) {
     const rows = f.balance.rows, use = panel("fundamental", "Produktion und Vermahlung", {kind: "Beobachtung"}), stock = panel("fundamental", "Bestand je Vermahlung", {kind: "Beobachtung"}), gap = panel("fundamental", "Überschuss und Defizit", {kind: "Beobachtung", note: "Veränderung des Endbestands zum Vorjahr."});
     const year = r => r.season.slice(0, 4);
@@ -243,7 +243,7 @@ function riskView(b) {
   tile(tiles, "Cocoa Supply Risk Index" + (index.partial ? " · ohne Lagerkomponente" : ""), de(total.value, 1), {hero: true, extra: level(total.level), sub: "0 bis 100. Bei anderer Gewichtung " + total.band.map(v => de(v, 1)).join(" bis ") + "."});
   tile(tiles, "Zur Vorwoche", total.change_week == null ? "–" : signed(total.change_week, 1, ""), {sub: total.change_week == null ? "Der Vergleich beginnt mit dem zweiten Wochenbericht." : "Punkte"});
   tile(tiles, "Datenabdeckung", de(100 * total.coverage) + " %", {sub: "Anteil der Gewichte mit aktuellem Wert"});
-  tile(tiles, "Breite der Prognose", de(b.world.volatility.rank) + ". Perzentil", {sub: "Schwankung der letzten " + b.world.volatility.window + " im Vergleich seit 1971. Je höher, desto unsicherer der Preis."});
+  tile(tiles, "Breite der Prognose", de(b.world.volatility.rank) + ". Perzentil", {sub: "Schwankung der letzten " + b.world.volatility.window + " im Vergleich seit " + b.world.volatility.since + ". Je höher, desto unsicherer der Preis."});
   const open = panel("risiko", b.warnings.length ? "Offene Frühwarnungen" : "Keine offene Frühwarnung", {kind: "Beobachtung"});
   for (const w of b.warnings) {
     open.body.append(block("article", "warning-card", block("div", "", chip(w.level, w.level === "Warnung" ? "critical" : "serious", "▲"), block("b", "", " " + w.title), " · " + w.region + (w.outdated ? " · letzter bekannter Stand" : "")),
