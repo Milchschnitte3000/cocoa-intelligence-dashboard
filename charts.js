@@ -7,9 +7,12 @@ const COLORS = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23"
 const INK = {text: "#edf5ee", mid: "#aec3ba", grid: "#344741", surface: "#192623"};
 const DAY = 86400000;
 
+/* Creating a formatter is slow, using it is not. One per number of decimals is enough. */
+const formats = [];
+
 function de(value, digits = 0, sign = false) {
   if (value == null || !Number.isFinite(value)) return "–";
-  const text = new Intl.NumberFormat("de-DE", {minimumFractionDigits: digits, maximumFractionDigits: digits}).format(Math.abs(value));
+  const text = (formats[digits] ??= new Intl.NumberFormat("de-DE", {minimumFractionDigits: digits, maximumFractionDigits: digits})).format(Math.abs(value));
   const zero = !/[1-9]/.test(text);
   return (value < 0 && !zero ? "−" : sign && !zero ? "+" : "") + text;
 }
@@ -182,10 +185,10 @@ const pathOf = points => {
    series: [{name, points: [[day, value]], color}], refs: [{value, name}], numeric: number => text for a non-calendar axis. */
 function lineChart(host, {series, unit = "", digits = 0, refs = [], height = 250, grain = "day", zero = false, low, high, numeric, name = "Verlauf", list = true}) {
   host.replaceChildren();
-  const colored = series.map((s, i) => ({...s, color: s.color ?? COLORS[i], known: new Map(s.points)}));
+  const colored = series.map((s, i) => ({...s, color: s.color ?? COLORS[i], known: new Map(s.points)})).filter(s => s.points.some(p => p[1] != null));
+  if (!colored.length) { host.append(block("p", "", "Keine Zeitreihe verfügbar.")); return; }
   const days = [...new Set(colored.flatMap(s => s.points.map(p => p[0])))].sort((a, b) => instant(a) - instant(b));
   const values = colored.flatMap(s => s.points.map(p => p[1])).filter(v => v != null);
-  if (!values.length) { host.append(block("p", "", "Keine Zeitreihe verfügbar.")); return; }
   legend(host, colored);
   const text = numeric ?? (day => when(day, grain)), close = refs.filter(r => r.always).map(r => r.value);
   let min = low ?? Math.min(...values, ...close), max = high ?? Math.max(...values, ...close);

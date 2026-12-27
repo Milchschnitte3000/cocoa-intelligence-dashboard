@@ -6,7 +6,7 @@ const LEVELS = {niedrig: ["○", "good"], mittel: ["◔", "plain"], erhöht: ["�
 const FACTORS = {extreme_rain: "Extremregen", water_stress: "Wasserstress", heat: "Hitze", disease: "Krankheitsdruck"};
 const slot = view => $(view).querySelector(".slot");
 const signed = (value, digits = 1, unit = " %") => value == null ? "–" : de(value, digits, true) + unit;
-const latest = values => values.filter(v => v != null).at(-1);
+const portion = country => country.share == null ? "–" : de(100 * country.share) + " %";
 
 function chip(text, kind = "plain", icon = "") {
   return block("span", "chip " + kind, icon ? block("i", "", icon) : null, text);
@@ -50,18 +50,23 @@ function drawFan(host, b, scope, years, height) {
     grain: monthly ? "month" : "day", name: source.name + " mit Prognoseintervallen"});
 }
 
-function overviewView(b, report) {
-  const local = Boolean(b.london), source = local ? b.london : b.world, index = b.csri, tiles = block("div", local ? "tiles" : "tiles compact");
-  slot("ueberblick").append(tiles);
-  const prices = b.world.series.map(p => p[1]), moves = local ? b.market.change :
+/* Price and forecast. Without London prices the world market takes their place, without both the tiles are left out. */
+function priceTiles(tiles, b, source) {
+  const local = Boolean(b.london), prices = local ? [] : b.world.series.map(p => p[1]), moves = local ? b.market.change :
     {"1 Monat": 100 * (prices.at(-1) / prices.at(-2) - 1), "3 Monate": 100 * (prices.at(-1) / prices.at(-4) - 1), "1 Jahr": 100 * (prices.at(-1) / prices.at(-13) - 1)};
   tile(tiles, local ? "London Cocoa · Mittel der drei nächsten Kontrakte" : "Weltmarktpreis Kakao · Monatsmittel", de(source.base) + " GBP/t", {hero: true,
     extra: block("div", "moves", ...Object.entries(moves).map(([k, v]) => block("span", "", k + " ", block("b", "", signed(v))))),
     sub: when(source.as_of, local ? "day" : "month") + " · " + (local ? "ICCO" : "Weltbank") + (source.stale ? " · veraltet" : "")});
-  const middle = source.horizons.find(h => h.name.startsWith(local ? "90" : "3"));
+  const middle = source.horizons.find(h => h.name.startsWith(local ? "90" : "3 ")) ?? source.horizons.at(-1);
   tile(tiles, "Prognose · " + middle.name, de(middle.quantiles["10"]) + " bis " + de(middle.quantiles["90"]), {sub: "80-%-Intervall in GBP/t. Median " + de(middle.median) + ", keine Richtungsaussage.", link: "#prognose"});
+}
+
+function overviewView(b, report) {
+  const local = Boolean(b.london), source = b.london ?? b.world, index = b.csri, tiles = block("div", local ? "tiles" : "tiles compact");
+  slot("ueberblick").append(tiles);
+  if (source) priceTiles(tiles, b, source);
   tile(tiles, "Versorgungsrisiko · CSRI", de(index.total.value, 1), {extra: level(index.total.level), link: "#risiko",
-    sub: (index.partial ? "Ohne Lagerkomponente. " : "") + (index.total.change_week == null ? "Noch kein Vorwochenwert." : signed(index.total.change_week, 1, "") + " zur Vorwoche.")});
+    sub: (index.partial ? "Ohne Lagerkomponente. " : "") + (index.total.change_week == null ? "Kein vergleichbarer Vorwochenwert." : signed(index.total.change_week, 1, "") + " zur Vorwoche.")});
   const near = b.monitor[0];
   tile(tiles, "Frühwarnungen", b.warnings.length ? b.warnings.length + " offen" : "Keine offen", {link: "#risiko",
     sub: b.warnings.length ? b.warnings.map(w => w.title).slice(0, 2).join(", ") : near ? "Am nächsten an der Schwelle: " + near.name + ", " + near.region + "." : ""});
@@ -70,8 +75,10 @@ function overviewView(b, report) {
   const own = report.contracts["4RUP"];
   if (own) tile(tiles, "4RUP · Xetra", own.last_settlement == null ? "–" : de(own.last_settlement, 2) + " €", {sub: (own.as_of ? when(own.as_of) + ". " : "") + (own.strategy?.action ?? (own.strategy?.invested ? "Modellportfolio investiert." : "Kein neues Signal.")), link: "#etc"});
 
-  const fan = panel("ueberblick", "Preis und Prognoseintervalle", {kind: "Beobachtung und Prognose", note: "Die gestrichelte Linie ist der Median. Er entspricht dem letzten Preis, weil im Rücktest kein Modell die Richtung besser vorhersagte."});
-  drawFan(fan.body, b, local ? "london" : "world", local ? 1 : 5);
+  if (source) {
+    const fan = panel("ueberblick", "Preis und Prognoseintervalle", {kind: "Beobachtung und Prognose", note: "Die gestrichelte Linie ist der Median. Er entspricht dem letzten Preis, weil im Rücktest kein Modell die Richtung besser vorhersagte."});
+    drawFan(fan.body, b, local ? "london" : "world", local ? 1 : 5);
+  }
   if (b.notices.length) {
     const hints = panel("ueberblick", "Hinweise zur heutigen Prognose");
     hints.body.append(list(b.notices.map(n => n.text)));
@@ -88,11 +95,12 @@ function overviewView(b, report) {
 
 function components(host, index) {
   barList(host, Object.values(index.components).map(c => ({name: c.name, value: c.value, before: c.change_week == null ? null : c.value - c.change_week,
-    detail: c.method + ". Gewicht " + de(100 * c.weight) + " %, Datenqualität " + de(c.quality) + ".", note: c.level ? "Stufe " + c.level + (c.change_week == null ? "" : ", " + signed(c.change_week, 1, "") + " zur Vorwoche") : "ohne Wert"})));
+    detail: c.method + ". Gewicht " + de(100 * c.weight) + " %, Datenqualität " + de(c.quality) + ".", note: c.value != null ? "Stufe " + c.level + (c.change_week == null ? "" : ", " + signed(c.change_week, 1, "") + " zur Vorwoche") : "noch keine Daten"})));
 }
 
 function forecastView(b) {
-  const filters = block("div", "filters"), scopes = [...(b.london ? [["london", "London, Tagespreise"]] : []), ["world", "Weltmarkt, Monatsmittel"]];
+  const filters = block("div", "filters"), scopes = [["london", "London, Tagespreise"], ["world", "Weltmarkt, Monatsmittel"]].filter(([key]) => b[key]);
+  if (!scopes.length) return panel("prognose", "Derzeit keine Prognose").body.append(block("p", "", "Es fehlen Preise. Die Hinweise im Überblick nennen den Grund."));
   slot("prognose").append(filters);
   const fan = panel("prognose", "Kurs und Prognose", {kind: "Beobachtung und Prognose"}), values = panel("prognose", "Prognosen je Horizont", {kind: "Prognose",
     note: "Der Median entspricht dem letzten Preis. Der Erwartungswert liegt höher, weil Preise nach oben mehr Raum haben als nach unten. Die Saisonprognose gilt für den Durchschnitt der Saison."});
@@ -137,7 +145,7 @@ function futuresView(b) {
     slot("futures").append(tiles);
     tile(tiles, "London · GBP/t", de(m.price), {sub: when(m.as_of) + " · ICCO, Mittel der drei nächsten Kontrakte"});
     tile(tiles, "New York · USD/t", de(m.newyork), {sub: when(m.newyork_as_of) + " · ICCO, Mittel der drei nächsten Kontrakte"});
-    tile(tiles, "New York gegen London", de(m.arbitrage_usd, 0, true) + " USD/t", {sub: "London entspricht " + de(m.london_usd) + " USD/t beim EZB-Kurs " + de(m.fx, 4)});
+    tile(tiles, "New York gegen London", m.arbitrage_usd == null ? "–" : de(m.arbitrage_usd, 0, true) + " USD/t", {sub: m.fx == null ? "Ohne Wechselkurse der EZB nicht vergleichbar" : "London entspricht " + de(m.london_usd) + " USD/t beim EZB-Kurs " + de(m.fx, 4)});
     tile(tiles, "Schwankung", de(b.london.volatility.annual_pct, 1) + " %", {sub: "auf ein Jahr, aus " + b.london.volatility.window + ". Rang " + b.london.volatility.rank + " von 100."});
     const london = panel("futures", "London", {kind: "Beobachtung"}), york = panel("futures", "New York", {kind: "Beobachtung"});
     lineChart(london.body, {series: [{name: "London", points: m.series}], unit: "GBP/t", name: "London Cocoa, Tagespreise"});
@@ -159,9 +167,11 @@ function futuresView(b) {
 function climateView(b, report) {
   const c = b.climate, countries = Object.values(c.countries);
   const now = panel("klima", "Wetterstress je Anbauland", {kind: "Beobachtung", note: "Rang von 0 bis 100 innerhalb der eigenen Historie seit 1984. 100 bedeutet: so extrem wie nie zuvor in diesem Kalendermonat. Quelle NASA POWER, Vegetation NOAA STAR."});
-  heatTable(now.body, ["Land", "Anteil Welt", "Gesamt", "Vegetation", ...Object.values(FACTORS)], countries.map(row => [row.name + "", [null, de(100 * row.share) + " %"], [row.climate], [row.vegetation], ...Object.keys(FACTORS).map(k => [row.factors[k]])]));
+  heatTable(now.body, ["Land", "Anteil Welt", "Gesamt", "Vegetation", ...Object.values(FACTORS)], countries.map(row => [row.name, [null, portion(row)], [row.climate], [row.vegetation], ...Object.keys(FACTORS).map(k => [row.factors[k]])]));
   const ocean = panel("klima", "Ozeanindizes", {kind: "Beobachtung"}), past = panel("klima", "Wetterstress im Zeitverlauf", {kind: "Historie"}), drawn = block("div"), line = block("div");
-  picker(ocean.tools, [["ONI", "Oceanic Niño Index"], ["SOI", "Southern Oscillation Index"], ["Niño-3.4", "Niño 3.4, Temperatur"], ["Niño-3", "Niño 3, Temperatur"]].filter(o => c.ocean[o[0]]), key =>
+  const waters = [["ONI", "Oceanic Niño Index"], ["SOI", "Southern Oscillation Index"], ["Niño-3.4", "Niño 3.4, Temperatur"], ["Niño-3", "Niño 3, Temperatur"]].filter(o => c.ocean[o[0]]);
+  if (!waters.length) drawn.append(block("p", "", "Noch keine Daten der NOAA."));
+  else picker(ocean.tools, waters, key =>
     lineChart(drawn, {series: [{name: key, points: since(c.ocean[key], 20)}], unit: key === "SOI" ? "" : "°C", digits: 1, grain: "month", name: key,
       refs: key === "ONI" ? [{value: .5, name: "El Niño ab"}, {value: -.5, name: "La Niña ab"}] : []}), "Index");
   const atlantic = report.ocean["Atlantic Niño (ATL3)"], week = report.ocean["Niño-3.4 · Woche"];
@@ -170,6 +180,7 @@ function climateView(b, report) {
     lineChart(line, {series: [{name: c.countries[code].name, points: c.dates.map((d, i) => [d, c.countries[code].history[i]])}], low: 0, high: 100, digits: 1, grain: "month", name: "Klimastress " + c.countries[code].name}), "Land");
   past.body.append(line);
   pair("klima", ocean, past);
+  if (c.seasonal) seasonalPanels(c.seasonal);
   const study = b.performance?.climate;
   const season = panel("klima", "Wann das Wetter zählt", {kind: "Einschätzung", note: "Empfindlichkeit der Ernte in Westafrika je Monat, 0 bis 1. Expertenannahme aus dem Erntekalender. Von der Blüte bis zur reifen Schote vergehen fünf bis sechs Monate."});
   heatTable(season.body, ["Faktor", ...MONTH], Object.entries(c.calendar).map(([k, values]) => [FACTORS[k], ...values.map(v => [100 * v, de(v, 1)])]));
@@ -181,7 +192,22 @@ function climateView(b, report) {
   }
 }
 
-function agricultureView(b, report) {
+function seasonalPanels(s) {
+  const places = Object.values(s.countries), curve = block("div"), {rain, temp: heat} = s.errors;
+  const credit = () => block("small", "note", "ECMWF SEAS5 über ", sourceLink("https://open-meteo.com/", "Open-Meteo.com"), " · ", sourceLink("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0"), " · Mittel aus 51 Läufen, hier je Gebiet gemittelt · Lauf vom " + when(s.run));
+  const land = panel("klima", "Wetterausblick für sechs Monate", {kind: "Prognose", note: "Temperatur: Tageshöchstwert als Abweichung vom Modellklima, dem Durchschnitt früherer Läufe desselben Modells. Regen: Prognose statt Modellklima. "
+    + (rain && heat ? "Geprüft ist bisher nur der Startmonat jedes Laufs, nicht die hier gezeigten Monate. In " + de(rain.runs) + " Läufen lag der Regen im Mittel " + de(rain.outlook) + " mm daneben, die Annahme eines üblichen Monats "
+      + de(rain.usual) + " mm. Bei der Temperatur waren es " + de(heat.outlook, 1) + " und " + de(heat.usual, 1) + " °C. " : "") + "Geht in keine Preisprognose und in keinen Index ein."});
+  table(land.body, ["Monat", ...places.flatMap(p => [p.name + ", Temperatur", p.name + ", Regen in mm"])],
+    s.months.map((month, i) => [when(month, "month"), ...places.flatMap(p => [signed(p.temp[i], 1, " °C"), de(p.rain[i]) + " statt " + de(p.normal[i])])].map(cell => cell.replaceAll(" ", "\u00a0"))));
+  const sea = panel("klima", "ENSO-Prognose", {kind: "Prognose", note: "Meerestemperatur im Gebiet Niño-3.4 als Abweichung vom üblichen Monatswert. Messung: NOAA ERSST, verglichen mit 1991 bis 2020." + (s.change == null ? "" : " Gegenüber dem vorigen Lauf im Mittel " + signed(s.change, 1, " °C") + ".") + (s.ocean_error == null ? "" : " Zuletzt lag das Modell " + de(Math.abs(s.ocean_error), 1) + " °C " + (s.ocean_error > 0 ? "über" : "unter") + " der Messung.")});
+  lineChart(curve, {series: [{name: "Messung", points: s.measured}, {name: "Prognose", points: s.ocean}], unit: "°C", digits: 1, grain: "month", name: "ENSO-Prognose", refs: [{value: .5, name: "El Niño ab"}, {value: -.5, name: "La Niña ab"}]});
+  land.body.append(credit());
+  sea.body.append(curve, credit());
+  pair("klima", land, sea);
+}
+
+function harvestPanels(b) {
   const a = b.agriculture, rows = Object.entries(a.countries), world = a.world, total = world.at(-1)[1];
   const everywhere = panel("landwirtschaft", "Weltproduktion", {kind: "Historie", note: "FAOSTAT, Kalenderjahre. Der letzte Wert ist " + world.at(-1)[0] + "."}), one = panel("landwirtschaft", "Anbauländer im Einzelnen", {kind: "Historie"});
   columnChart(everywhere.body, {rows: world, unit: "1.000 t", series: "Weltproduktion"});
@@ -195,9 +221,14 @@ function agricultureView(b, report) {
   pair("landwirtschaft", everywhere, one);
   const compare = panel("landwirtschaft", "Vergleich der Anbauländer", {kind: "Beobachtung", note: "Produktion und Ertrag nach FAOSTAT. EU-Einfuhr der letzten sechs Monate gegenüber dem Mittel der fünf Vorjahre nach Eurostat."});
   table(compare.body, ["Land", "Produktion " + world.at(-1)[0] + ", 1.000 t", "Zum Vorjahr", "Anteil", "Ertrag kg/ha", "Ertrag zum Mittel der fünf Vorjahre", "EU-Einfuhr", "Wetterstress"], rows.map(([code, row]) => {
-    const [before, last] = row.production.slice(-2).map(p => p[1]), past = row.yield.slice(-6, -1).map(p => p[1]), mean = past.reduce((s, v) => s + v, 0) / past.length, state = b.climate.countries[code];
-    return [row.name, de(last), signed(100 * (last / before - 1)), de(100 * last / total) + " %", de(row.yield.at(-1)[1]), signed(100 * (row.yield.at(-1)[1] / mean - 1)), signed(state.imports_gap_pct), de(state.climate)];
+    const [before, last] = row.production.slice(-2).map(p => p[1]), past = row.yield.slice(-6, -1).map(p => p[1]), mean = past.reduce((s, v) => s + v, 0) / past.length, state = b.climate.countries[code], crop = row.yield.at(-1)?.[1];
+    return [row.name, de(last), signed(100 * (last / before - 1)), de(100 * last / total) + " %", de(crop), signed(past.length ? 100 * (crop / mean - 1) : null), signed(state.imports_gap_pct), de(state.climate)];
   }));
+}
+
+function agricultureView(b, report) {
+  if (b.agriculture.world.length && Object.keys(b.agriculture.countries).length) harvestPanels(b);
+  else panel("landwirtschaft", "Produktion und Ertrag").body.append(block("p", "", "Noch keine Daten von FAOSTAT."));
   const balance = b.fundamentals.balance;
   if (balance?.rows.length) {
     const last = balance.rows.at(-1), revision = balance.revision, box = panel("landwirtschaft", "Ernteschätzung der ICCO", {kind: "Externe Prognose", note: "Nur in der privaten Ansicht. Die ICCO erlaubt keine Weitergabe."});
@@ -215,9 +246,12 @@ function agricultureView(b, report) {
 }
 
 function fundamentalView(b) {
-  const f = b.fundamentals, long = panel("fundamental", "Weltmarktpreis seit " + b.world.volatility.since, {kind: "Historie", note: b.world.source + ". Lizenz CC BY 4.0."}), drawn = block("div");
-  long.body.append(drawn);
-  choice(long.tools, [[10, "10 Jahre"], [25, "25 Jahre"], [0, "Seit " + b.world.volatility.since]], 0, years => lineChart(drawn, {series: [{name: "Monatsmittel", points: since(b.world.series, years)}], unit: "GBP/t", grain: "month", zero: true, name: "Weltmarktpreis Kakao"}), "Zeitraum");
+  const f = b.fundamentals;
+  if (b.world) {
+    const long = panel("fundamental", "Weltmarktpreis seit " + b.world.volatility.since, {kind: "Historie", note: b.world.source + ". Lizenz CC BY 4.0."}), drawn = block("div");
+    long.body.append(drawn);
+    choice(long.tools, [[10, "10 Jahre"], [25, "25 Jahre"], [0, "Seit " + b.world.volatility.since]], 0, years => lineChart(drawn, {series: [{name: "Monatsmittel", points: since(b.world.series, years)}], unit: "GBP/t", grain: "month", zero: true, name: "Weltmarktpreis Kakao"}), "Zeitraum");
+  }
   if (f.balance?.rows.length) {
     const rows = f.balance.rows, use = panel("fundamental", "Produktion und Vermahlung", {kind: "Beobachtung"}), stock = panel("fundamental", "Bestand je Vermahlung", {kind: "Beobachtung"}), gap = panel("fundamental", "Überschuss und Defizit", {kind: "Beobachtung", note: "Veränderung des Endbestands zum Vorjahr."});
     const year = r => r.season.slice(0, 4);
@@ -229,7 +263,7 @@ function fundamentalView(b) {
     pair("fundamental", use, stock);
     pair("fundamental", gap, all);
   } else {
-    panel("fundamental", "Weltbilanz, Vermahlung und Lager").body.append(block("p", "", "Die Bilanz der ICCO darf hier nicht veröffentlicht werden. Sie steht nur im privaten Bericht."));
+    panel("fundamental", "Weltbilanz, Vermahlung und Lager").body.append(block("p", "", f.balance ? "Noch keine Quartalsmeldung der ICCO geladen." : "Die Bilanz der ICCO darf hier nicht veröffentlicht werden. Sie steht nur im privaten Bericht."));
   }
   const imports = panel("fundamental", "Kakaoeinfuhr der EU", {kind: "Beobachtung", note: "Bohnen aus Côte d’Ivoire, Ghana, Nigeria, Kamerun und Ecuador. Eurostat Comext, rund zwei Monate Verzug."}), funds = panel("fundamental", "Positionierung der Fonds in New York", {kind: "Beobachtung", note: "Netto-Position nichtkommerzieller Händler. CFTC."});
   columnChart(imports.body, {rows: f.eu_imports.months.map((m, i) => [m.slice(5) + "/" + m.slice(2, 4), f.eu_imports.total[i]]), unit: "1.000 t", digits: 1, series: "Einfuhr"});
@@ -240,10 +274,10 @@ function fundamentalView(b) {
 function riskView(b) {
   const index = b.csri, total = index.total, tiles = block("div", "tiles");
   slot("risiko").append(tiles);
-  tile(tiles, "Cocoa Supply Risk Index" + (index.partial ? " · ohne Lagerkomponente" : ""), de(total.value, 1), {hero: true, extra: level(total.level), sub: "0 bis 100. Bei anderer Gewichtung " + total.band.map(v => de(v, 1)).join(" bis ") + "."});
-  tile(tiles, "Zur Vorwoche", total.change_week == null ? "–" : signed(total.change_week, 1, ""), {sub: total.change_week == null ? "Der Vergleich beginnt mit dem zweiten Wochenbericht." : "Punkte"});
+  tile(tiles, "Cocoa Supply Risk Index" + (index.partial ? " · ohne Lagerkomponente" : ""), de(total.value, 1), {hero: true, extra: level(total.level), sub: total.band ? "0 bis 100. Bei anderer Gewichtung " + total.band.map(v => de(v, 1)).join(" bis ") + "." : "Zu viele Komponenten haben noch keine Daten."});
+  tile(tiles, "Zur Vorwoche", total.change_week == null ? "–" : signed(total.change_week, 1, ""), {sub: total.change_week == null ? "Vergleichbar ab dem zweiten Wochenbericht und nur bei gleichen Komponenten." : "Punkte"});
   tile(tiles, "Datenabdeckung", de(100 * total.coverage) + " %", {sub: "Anteil der Gewichte mit aktuellem Wert"});
-  tile(tiles, "Breite der Prognose", de(b.world.volatility.rank) + ". Perzentil", {sub: "Schwankung der letzten " + b.world.volatility.window + " im Vergleich seit " + b.world.volatility.since + ". Je höher, desto unsicherer der Preis."});
+  if (b.world) tile(tiles, "Breite der Prognose", de(b.world.volatility.rank) + ". Perzentil", {sub: "Schwankung der letzten " + b.world.volatility.window + " im Vergleich seit " + b.world.volatility.since + ". Je höher, desto unsicherer der Preis."});
   const open = panel("risiko", b.warnings.length ? "Offene Frühwarnungen" : "Keine offene Frühwarnung", {kind: "Beobachtung"});
   for (const w of b.warnings) {
     open.body.append(block("article", "warning-card", block("div", "", chip(w.level, w.level === "Warnung" ? "critical" : "serious", "▲"), block("b", "", " " + w.title), " · " + w.region + (w.outdated ? " · letzter bekannter Stand" : "")),
@@ -262,11 +296,11 @@ function riskView(b) {
   }, "Reihe");
   pair("risiko", parts, past);
   const lands = panel("risiko", "Länderrisiken", {kind: "Beobachtung", note: "Wetter und Vegetation als Rang in der eigenen Historie, 100 ist der stärkste Stress. EU-Einfuhr der letzten sechs Monate gegenüber dem Mittel der fünf Vorjahre."});
-  heatTable(lands.body, ["Land", "Anteil Welt", "Wetterstress", "Vegetationsstress", "EU-Einfuhr"], Object.values(b.climate.countries).map(c => [c.name, [null, de(100 * c.share) + " %"], [c.climate], [c.vegetation], [null, signed(c.imports_gap_pct)]]));
+  heatTable(lands.body, ["Land", "Anteil Welt", "Wetterstress", "Vegetationsstress", "EU-Einfuhr"], Object.values(b.climate.countries).map(c => [c.name, [null, portion(c)], [c.climate], [c.vegetation], [null, signed(c.imports_gap_pct)]]));
   const s = b.scenarios;
   if (s?.supply) {
     const supply = panel("risiko", "Angebotsszenarien " + s.season, {kind: "Modell", note: "Simulation aus " + s.seasons + " Saisons ab " + s.start.season + ". Die Wahrscheinlichkeiten sind nicht kalibriert. Im Rückblick lagen " + s.check.hits + " von " + s.check.n + " Werten im 80-%-Band."}), crops = panel("risiko", "Produktionsszenarien " + s.season, {kind: "Modell", note: "Produktion in 1.000 Tonnen und Bestand je Vermahlung am Saisonende."});
-    barList(supply.body, s.supply.map(r => ({name: r.code + " · " + r.name, value: r.probability, text: r.probability + " %", note: "Bestand je Vermahlung " + r.ratio + ". Typische Preiszone " + r.price.map(v => de(v)).join(" bis ") + " GBP/t."})), {max: 60});
+    barList(supply.body, s.supply.map(r => ({name: r.code + " · " + r.name, value: r.probability, text: r.probability + " %", note: "Bestand je Vermahlung " + r.ratio + "." + (r.price ? " Typische Preiszone " + r.price.map(v => de(v)).join(" bis ") + " GBP/t." : "")})), {max: 60});
     for (const r of s.supply) supply.body.append(block("details", "", block("summary", "", r.code + " · Bedingungen und Gegenargumente"), list([["Wetter: " + r.weather], ["Nachfrage: " + r.demand], ["Terminkurve: " + r.structure], ["Auslöser: " + r.triggers.join(", ")], ["Dagegen spricht: " + r.against.join(", ")]])));
     table(crops.body, ["Annahme", "Produktion", "Bestand je Vermahlung"], s.crops.map(c => [c.name, de(c.production), de(c.ratio, 1) + " %"]));
     crops.body.append(block("h3", "", "Preisregime " + s.season));
@@ -284,7 +318,7 @@ function modelView(b) {
   const quality = panel("modelle", "Prognosegüte im Rücktest", {kind: "Historie", note: "Kennzahlen des Bestätigungszeitraums, Fehler in Prozent. Ein Vorteil zum Random Walk gilt erst als belegt, wenn er in Auswahl und Bestätigung mindestens 1 % beträgt. Rücktest vom " + when(p.created) + ", Monatsdaten ab " + p.data.monthly.from.slice(0, 4) + "."});
   table(quality.body, ["Ziel", "Modell im Einsatz", "Prognosen", "davon unabhängig", "Mittlerer Fehler", "RMSE", "CRPS", "Trifft 50 %", "Trifft 80 %", "Trifft 95 %", "Vorteil zum Random Walk, Auswahl", "Vorteil, Bestätigung"], p.results.map(r => [name(r), r.reference, de(part(r).n), de(part(r).independent), de(part(r).mae, 1) + " %", de(part(r).rmse, 1) + " %", de(part(r).crps, 2),
     ...["cover50", "cover80", "cover95"].map(k => de(100 * part(r)[k]) + " %"), signed(100 * r.skill.selection.improvement), signed(100 * r.skill.confirmation.improvement)]));
-  const hits = panel("modelle", "Trifft das 80-%-Intervall?", {kind: "Historie", note: "Anteil der späteren Preise im Intervall. Der Strich markiert die 80 %, die ein kalibriertes Modell träfe."}), archive = panel("modelle", "Archivierte Prognosen", {kind: "Beobachtung", note: "Jede Wochenprognose wird vor dem Zieltermin gespeichert und danach nicht mehr verändert. Die Prüfkette ist " + (b.archive.intact ? "intakt" : "unterbrochen") + "."});
+  const hits = panel("modelle", "Trifft das 80-%-Intervall?", {kind: "Historie", note: "Anteil der späteren Preise im Intervall. Der Strich markiert die 80 %, die ein kalibriertes Modell träfe."}), archive = panel("modelle", "Archivierte Prognosen", {kind: "Beobachtung", note: "Jede Wochenprognose wird vor dem Zieltermin gespeichert und danach nicht mehr verändert. Prognosen mit gleichem Ausgangspreis zählen einmal, beim Weltmarkt also eine je Monat. Die Prüfkette ist " + (b.archive.intact ? "intakt" : "unterbrochen") + "."});
   barList(hits.body, p.results.map(r => ({name: name(r), value: 100 * part(r).cover80, before: 80, text: de(100 * part(r).cover80) + " %", note: part(r).independent + " unabhängige Prüfungen"})));
   table(archive.body, ["Ziel", "Gespeichert", "Ausgewertet", "Letzte 10: Fehler", "Letzte 10: Treffer 80 %", "Letzte 52: Fehler", "Letzte 52: Treffer 80 %", "Vorteil zum Random Walk"], ["london", "world"].filter(k => b.archive[k]).flatMap(k => Object.entries(b.archive[k].horizons).map(([h, e]) =>
     [(k === "london" ? "London · " : "Weltmarkt · ") + h, de(e.archived), e.evaluated ? de(e.evaluated) : "ab " + when(e.first_target), ...["last10", "last52"].flatMap(l => [e[l] ? de(e[l].mae_pct, 1) + " %" : "–", e[l] ? de(100 * e[l].cover80) + " %" : "–"]), e.last52 ? signed(e.last52.skill_pct) : "–"])), "Die erste Wochenprognose wird am Sonntag um 18 Uhr gespeichert.");
@@ -322,7 +356,7 @@ function sections(host, research) {
 function researchView(b) {
   const r = b.research;
   if (!r) { panel("research", "Einordnung").body.append(block("p", "", "Die erste Einordnung entsteht mit dem nächsten Wochenbericht.")); return; }
-  const text = panel("research", "Einordnung", {kind: "D · " + r.mode, note: "Stand " + when(r.created) + ". Aussagen mit Zahlen, die in den Fakten nicht vorkommen, werden verworfen" + (r.rejected.length ? " (diesmal " + r.rejected.length + ")." : ".")});
+  const text = panel("research", "Einordnung", {kind: "D · " + r.mode, note: "Stand " + when(r.created) + ". Aussagen, deren Zahlen oder Veränderungen die Fakten nicht belegen, werden verworfen" + (r.rejected.length ? " (diesmal " + r.rejected.length + ")." : ".")});
   sections(text.body, r);
   const facts = panel("research", "Grundlage", {note: "Kennungen wie A1 verweisen auf diese Liste. A bestätigt, B externe Prognose, C eigene Modellergebnisse, E unbestätigt."});
   for (const [letter, title] of Object.entries(r.names)) {

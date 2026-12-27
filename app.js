@@ -301,7 +301,8 @@ function insights(row) {
 "use strict";
 
 const $ = id => document.getElementById(id);
-const number = value => new Intl.NumberFormat("de-DE", {maximumFractionDigits: 3}).format(value).replace("-", "−");
+const decimal = new Intl.NumberFormat("de-DE", {maximumFractionDigits: 3});
+const number = value => decimal.format(value).replace("-", "−");
 const shown = value => value == null ? "—" : typeof value === "number" ? number(value) :
   /^\d{4}-\d\d-\d\d$/.test(value) ? when(value) : String(value);
 
@@ -612,7 +613,7 @@ function dashboard(report, history) {
   }).format(new Date(report.timestamp)) + " (Wien)";
   const full = intelligence(report), total = report.intelligence?.csri?.total;
   $("risk").textContent = full ? de(total.value, 1) : report.risk == null ? "Daten fehlen" : shown(report.risk);
-  $("coverage").textContent = full ? "CSRI, Stufe " + total.level : number(100 * report.coverage) + " % Datenabdeckung";
+  $("coverage").textContent = full ? (total.value == null ? "CSRI, noch keine Daten" : "CSRI, Stufe " + total.level) : number(100 * report.coverage) + " % Datenabdeckung";
   $("fallback").hidden = full;
   const row = report.contracts["4RUP"];
   if (!row) {
